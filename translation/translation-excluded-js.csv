@@ -1,0 +1,12 @@
+source_location,text,reason
+shell/unit.js:407,"<span class=""tag"">מצב QA · ניווט חופשי · לא משנה תוצאות</span>","QA mode (?qa=1) / local-server dev message, not shown to learners"
+shell/unit.js:408,"<label>רכיב <select id=""qa-part"">","QA mode (?qa=1) / local-server dev message, not shown to learners"
+shell/unit.js:409,"<label>שקף <select id=""qa-slide""></select></label>","QA mode (?qa=1) / local-server dev message, not shown to learners"
+shell/unit.js:410,"<button type=""button"" id=""qa-prev"">◀ הקודם</button><button type=""button"" id=""qa-next"">הבא ▶</button>","QA mode (?qa=1) / local-server dev message, not shown to learners"
+shell/unit.js:411,"<span id=""qa-size"" dir=""ltr"" aria-label=""מידות במת הבדיקה""></span>","QA mode (?qa=1) / local-server dev message, not shown to learners"
+shell/unit.js:413,""">חזרה ללומדה רגילה</a>","QA mode (?qa=1) / local-server dev message, not shown to learners"
+shell/unit.js:436,רכיב,"QA mode (?qa=1) / local-server dev message, not shown to learners"
+shell/unit.js:436,· שקף,"QA mode (?qa=1) / local-server dev message, not shown to learners"
+shell/unit.js:438,QA · רכיב,"QA mode (?qa=1) / local-server dev message, not shown to learners"
+shell/unit.js:438,· שקף,"QA mode (?qa=1) / local-server dev message, not shown to learners"
+shell/unit.js:449,"יש לפתוח דרך שרת מקומי (serve.sh), לא כקובץ: http://127.0.0.1:8750/index.html","QA mode (?qa=1) / local-server dev message, not shown to learners"

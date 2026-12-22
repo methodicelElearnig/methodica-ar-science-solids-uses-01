@@ -1,0 +1,53 @@
+screen_id,dom_id,screen_title,screen_type,source_file,units
+18-01-03,s20,מוצקים: תכונות משותפות ושימושים,transition/warmup-intro,component-01/s3/index.html,9
+18-01-04,s2,בואו נכיר את התכונות המשותפות לכל המוצקים,local variant,component-01/s4/index.html,28
+18-01-06,s6,,local variant,component-01/s6/index.html,38
+18-01-07,s20,ברוכות הבאות וברוכים הבאים למעבדה!,transition/warmup-intro,component-01/s7/index.html,10
+18-01-08,s8,חומר 1: מתכת,local variant,component-01/s8/index.html,63
+18-01-09,s9,חומר 2: פלסטלינה,local variant,component-01/s9/index.html,63
+18-01-10,s6,,single-choice/image,component-01/s10/index.html,31
+18-01-11,s6,,single-choice/image,component-01/s11/index.html,33
+18-01-12,s12,מה מגדיר שאלת חקר נכונה?,local variant,component-01/s12/index.html,43
+18-01-13,s13,"כדי לקבוע האם חול הוא מוצק, בצעו את הבדיקות על ערימת חול ולאחר מכן על גרגר חול בודד.",local variant,component-01/s13/index.html,33
+18-01-14,s14,בצעו כעת את הבדיקה על גרגר חול בודד.,local variant,component-01/s14/index.html,33
+18-01-15,s0,מהי המסקנה? האם חול הוא מוצק?,local variant (no template in main),component-01/s15/index.html,10
+18-01-16,s20,מה נשאר לנו בראש?,transition/warmup-intro,component-01/s16/index.html,9
+18-01-17,s6,,local variant,component-01/s17/index.html,35
+18-01-18,s5,,local variant,component-01/s18/index.html,65
+18-02-20,s0,5 שאלות,transition/a-standard-practice,component-02/s20/index.html,10
+18-02-21,s7,,true-false/image-long-sentences,component-02/s21/index.html,44
+18-02-22,s6,,single-choice/image,component-02/s22/index.html,27
+18-02-23,s6,,single-choice/image,component-02/s23/index.html,36
+18-02-24,s6,,single-choice/image,component-02/s24/index.html,34
+18-02-25,s6,סעיף א׳,single-choice/image,component-02/s25/index.html,36
+18-02-26,s0,למה בצק תופח?,local variant (no template in main),component-02/s26/index.html,10
+18-03-28,s0,4 שאלות,local variant,component-03/s28/index.html,12
+18-03-29,s6,,local variant,component-03/s29/index.html,36
+18-03-30,s6,,local variant,component-03/s30/index.html,34
+18-03-31,s5,,local variant,component-03/s31/index.html,49
+18-03-32,s6,,local variant,component-03/s32/index.html,34
+18-03-33,s4,הנה עוד 2 שאלות ברמת קושי גבוהה יותר,local variant,component-03/s33/index.html,8
+18-03-34,s6,,local variant,component-03/s34/index.html,34
+18-03-35,s6,,local variant,component-03/s35/index.html,37
+18-03-36,s6,,local variant,component-03/s36/index.html,32
+18-04-38,s0,מהי זווית המנוחה ומי מנצל אותה לציד?,local variant (no template in main),component-04/s38/index.html,9
+18-04-40,s6,,single-choice/image,component-04/s40/index.html,31
+18-05-42,s0,זמן ל-4 שאלות מתקדמותועוד הפתעות מעניינות...,transition/c-advanced-practice,component-05/s42/index.html,7
+18-05-43,s6,,single-choice/image,component-05/s43/index.html,34
+18-05-44,s6,אבקת סוכר,local variant (no template in main),component-05/s44/index.html,47
+18-05-45,s6,,single-choice/image,component-05/s45/index.html,36
+18-05-46,s6,חיטה,local variant (no template in main),component-05/s46/index.html,39
+18-06-48,s0,עכשיו מגיעה שאלת השיא,transition/b-peak-question,component-06/s48/index.html,13
+18-06-49,s20,,transition/warmup-intro,component-06/s49/index.html,24
+18-06-50,s6,,single-choice/image,component-06/s50/index.html,36
+18-06-51,s6,,single-choice/image,component-06/s51/index.html,75
+18-06-52,s5,,dropdown/multiple-blanks,component-06/s52/index.html,104
+18-06-53,s6,,single-choice/image,component-06/s53/index.html,27
+18-06-54,s20,,transition/warmup-intro,component-06/s54/index.html,10
+18-07-56,s0,עכשיו מגיעה שאלת השיא,transition/b-peak-question,component-07/s56/index.html,13
+18-07-57,s20,,transition/warmup-intro,component-07/s57/index.html,10
+18-07-58,s20,,transition/warmup-intro,component-07/s58/index.html,37
+18-07-59,s6,,single-choice/image,component-07/s59/index.html,43
+18-07-60,s6,,single-choice/image,component-07/s60/index.html,33
+18-07-61,s6,,single-choice/image,component-07/s61/index.html,33
+18-07-62,s20,,transition/warmup-intro,component-07/s62/index.html,11

@@ -1,0 +1,1582 @@
+/* ===== s38 ===== */
+/* s38/css/style.css */
+@font-face{
+  font-family: 'Assistant';
+  src: url('../assets/fonts/Assistant-ExtraLight.ttf') format('truetype');
+  font-weight: 200; font-style: normal; font-display: swap;
+}
+@font-face{
+  font-family: 'Assistant';
+  src: url('../assets/fonts/Assistant-Light.ttf') format('truetype');
+  font-weight: 300; font-style: normal; font-display: swap;
+}
+@font-face{
+  font-family: 'Assistant';
+  src: url('../assets/fonts/Assistant-Regular.ttf') format('truetype');
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face{
+  font-family: 'Assistant';
+  src: url('../assets/fonts/Assistant-Medium.ttf') format('truetype');
+  font-weight: 500; font-style: normal; font-display: swap;
+}
+@font-face{
+  font-family: 'Assistant';
+  src: url('../assets/fonts/Assistant-SemiBold.ttf') format('truetype');
+  font-weight: 600; font-style: normal; font-display: swap;
+}
+@font-face{
+  font-family: 'Assistant';
+  src: url('../assets/fonts/Assistant-Bold.ttf') format('truetype');
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+@font-face{
+  font-family: 'Assistant';
+  src: url('../assets/fonts/Assistant-ExtraBold.ttf') format('truetype');
+  font-weight: 800; font-style: normal; font-display: swap;
+}
+*{ box-sizing: border-box; margin: 0; padding: 0; }
+*::before{ box-sizing: border-box; margin: 0; padding: 0; }
+*::after{ box-sizing: border-box; margin: 0; padding: 0; }
+:root{
+  --subject-100: #d4f3ff;
+  --subject-200: #c7f0ff;
+  --subject-300: #b9ecff;
+  --subject-350: #b0dfff;
+  --subject-400: #00baff;
+  --subject-500: #019de5;
+  --subject-600: #0690d0;
+  --subject-700: #007ac6;
+  --subject-800: #0070c0;
+  --subject-900: #002060;
+  --subject-alpha-100: rgba(0, 186, 255, 0);
+  --subject-alpha-200: rgba(0, 186, 255, 0.3);
+  /* Official Subject/Gradient/Science Paint Style. Role-scoped name
+     because it is applied ONLY to confirmed primary actions (Continue /
+     Submit) — the Subject gradient's wider usage scope is not defined,
+     so this property must not be reused for other components.
+     Stops per colors-and-gradients.md → "Known Subject-related
+     gradients", matching the Type=Science NavButton component. */
+  --primary-action-gradient: linear-gradient(to bottom, #005fbe 9%, #0059b2 23.361%, #003971 100%);
+}
+body[data-subject-theme="math"]{
+  --subject-100: #ead9ff;
+  --subject-200: #cec7ff;
+  --subject-300: #e1d9ff;
+  --subject-350: #b3b0ff;
+  --subject-400: #bdb3fc;
+  --subject-500: #3b2fc2;
+  --subject-600: #383896;
+  --subject-700: #5656cc;
+  --subject-800: #4b35a5;
+  --subject-900: #2f2478;
+  --subject-alpha-100: rgba(165, 28, 255, 0);
+  --subject-alpha-200: rgba(165, 28, 255, 0.3);
+  /* Official Subject/Gradient/Math Paint Style values (producer-confirmed
+     as canonical): 9% #6F6AD5 → 38% #4B35A5 → 100% #270075, vertical.
+     These are the Paint Style's own values, NOT pixels sampled from a
+     rendered component. An earlier revision used #676AD5 8.654% /
+     38.462%, read off the Type=Math NavButton render; the Paint Style
+     supersedes it. (colors-and-gradients.md records the same stop colours
+     with finer percentages, 8.654% / 38.462% — the values here are the
+     confirmed canonical ones.)
+     Role-scoped name, same as the Science counterpart: applied ONLY to
+     confirmed primary actions (Continue / Submit), because the Subject
+     gradient's wider usage scope is not defined. Do not reuse this
+     property for other components. */
+  --primary-action-gradient: linear-gradient(to bottom, #6f6ad5 9%, #4b35a5 38%, #270075 100%);
+}
+:where(#s38, [data-leaf="s38"]) .hidden{ display: none !important; }
+html{
+  width: 100%; height: 100%;
+  overflow: hidden;
+  direction: rtl;
+  font-family: Calibri, Carlito, Arial, sans-serif;
+  background: #fff;
+}
+body{
+  width: 100%; height: 100%;
+  overflow: hidden;
+  direction: rtl;
+  font-family: Calibri, Carlito, Arial, sans-serif;
+  background: #fff;
+}
+#app{
+  position: absolute;
+  /* Width/height are set dynamically by scaleApp() to fill the viewport
+     (in design coords). The 1280×710 fallback keeps the page sensible if JS
+     is still booting. */
+  width: 1280px; height: 710px;
+  transform-origin: top left;
+  background: #fff;
+  overflow: hidden;
+}
+:where(#s38, [data-leaf="s38"]).screen, :where(#s38, [data-leaf="s38"]) .screen{
+  position: absolute; inset: 0;
+  display: none; overflow: hidden;
+}
+:where(#s38, [data-leaf="s38"]).screen.active, :where(#s38, [data-leaf="s38"]) .screen.active{ display: block; }
+:where(#s38, [data-leaf="s38"]).screen::after, :where(#s38, [data-leaf="s38"]) .screen::after{
+  content: '';
+  position: absolute;
+  bottom: -2.5px; left: 0; right: 0; /* Figma 638.5: bar top (align 2026-10-13) */
+  height: 74px;
+  background: #fff;
+  border-top: 0.4px solid #AEAEAE;
+  pointer-events: none;
+  z-index: 9;
+}
+:where(#s38, [data-leaf="s38"]) .flag-btn{
+  position: absolute; top: 32px; left: 32px;  /* Figma 4492:37696: Report Problem at 32/32 (align 2026-10-13) */
+  width: 88px;
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  background: none; border: none; padding: 0; cursor: pointer;
+  z-index: 30;          /* above screen content + feedback bar */
+}
+:where(#s38, [data-leaf="s38"]) .flag-btn-icon{
+  position: relative;
+  width: 38px; height: 38px; flex-shrink: 0;
+  border-radius: 1000px;
+  overflow: hidden;
+  background: #ececec;
+  border: 0.5px solid rgba(0, 0, 0, 0.06);
+  color: #484848;               /* glyph colour — Natural, theme-independent */
+}
+:where(#s38, [data-leaf="s38"]) .flag-btn:hover .flag-btn-icon, :where(#s38, [data-leaf="s38"]) .flag-btn:focus-visible .flag-btn-icon{ /* icon ring + glyph = Subject/700 like the label (Figma Report Problem, design-system approved 2026-10-14) */
+  background: #fff;
+  border: 0.7px solid var(--subject-700);
+  color: var(--subject-700);    /* glyph follows the Subject token */
+}
+:where(#s38, [data-leaf="s38"]) .flag-btn-glyph{
+  position: absolute;
+  top: 11.74px;
+  left: calc(50% + 1px);
+  transform: translateX(-50%);
+  width: 12.34px; height: 17.63px;
+}
+:where(#s38, [data-leaf="s38"]) .flag-btn-glyph-pole, :where(#s38, [data-leaf="s38"]) .flag-btn-glyph-banner{ position: absolute; display: block; }
+:where(#s38, [data-leaf="s38"]) .flag-btn-glyph-pole{ inset: 0 93.38% 0 0; }
+:where(#s38, [data-leaf="s38"]) .flag-btn-glyph-banner{ inset: 3.49% 0 41.72% 0; }
+:where(#s38, [data-leaf="s38"]) .flag-btn-label{
+  font-family: Calibri, Carlito, Arial, sans-serif;
+  font-weight: 600; font-size: 14px; color: var(--subject-700); /* Figma Report Problem label = Subject/700, contrast 4.6:1 (was Subject/500, 3.0:1); producer decision 2026-10-13 */
+  text-align: center; width: 80px; line-height: normal;
+  direction: rtl; display: none;
+}
+:where(#s38, [data-leaf="s38"]) .flag-btn:hover .flag-btn-label, :where(#s38, [data-leaf="s38"]) .flag-btn:focus-visible .flag-btn-label{ display: block; }
+:where(#s38, [data-leaf="s38"]) .scq-back{
+  position: absolute;
+  bottom: 15px; /* Figma 638.5: bar top (align 2026-10-13) */
+  right: 34px; /* Figma 4492:37696: 34px inset from right (align 2026-10-13) */
+  z-index: 12;
+  width: auto; min-width: 140px; height: 39px; padding: 0 40px;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid var(--subject-700); border-radius: 1000px; background: #fff;
+  color: var(--subject-700);
+  font-family: Calibri, Carlito, Arial, sans-serif; font-size: 20px; font-weight: 400;
+  cursor: pointer; direction: rtl; white-space: nowrap;
+}
+:where(#s38, [data-leaf="s38"]) .scq-back:hover{ font-weight: 600; border-width: 1.5px; }
+:where(#s38, [data-leaf="s38"]) .btn-continue{
+  position: absolute;
+  bottom: 15px; left: 34px; /* Figma 638.5: bar top (align 2026-10-13) */  /* true 39px-pill centering: (74-39)/2 = 17.5px */ /* Figma 4492:37696: bar slot 24 + buttons 10 = 34 (align 2026-10-13) */
+  z-index: 12;                /* above the ::after white bar (z-index 9) */
+  min-width: 140px;
+  height: 39px;
+  padding: 0 40px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--primary-action-gradient);
+  color: #fff;
+  border: none; border-radius: 1000px;
+  font-family: Calibri, Carlito, Arial, sans-serif;
+  font-size: 20px; font-weight: 400;
+  cursor: pointer; direction: rtl;
+  text-align: center; white-space: nowrap;
+}
+:where(#s38, [data-leaf="s38"]) .btn-continue:not(:disabled):hover{ font-weight: 600; }
+:where(#s38, [data-leaf="s38"]) .btn-continue.hidden{ display: none !important; }
+:where(#s38, [data-leaf="s38"]) .btn-continue:disabled{
+  background: #AEAEAE;
+  color: #303030;
+  cursor: not-allowed;
+  opacity: 1;
+}
+:where(#s38, [data-leaf="s38"]) .nav-label{ display: inline-grid; }
+:where(#s38, [data-leaf="s38"]) .nav-label::before{
+  content: attr(data-label);
+  grid-area: 1 / 1;
+  font-weight: 600;
+  block-size: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+:where(#s38, [data-leaf="s38"]) .nav-label > span{ grid-area: 1 / 1; }
+:where(#s38, [data-leaf="s38"]) .s1-content{
+  position: absolute;
+  inset: 0 0 71.5px 0; /* Figma 638.5: bar top (align 2026-10-13) */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;   /* Figma 4492:37696: text at top, clip on the bar (was: center) */
+  gap: 24px;
+  padding-top: 70px;                /* Figma 4492:37696: Text block y=70 (was: centred stack) */
+}
+:where(#s38, [data-leaf="s38"]) .s1-text{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  width: 810px;
+  text-align: center;
+}
+:where(#s38, [data-leaf="s38"]) .s1-title{
+  font-family: Calibri, Carlito, Arial, sans-serif;
+  font-size: 64px;
+  font-weight: 700;
+  color: #303030;
+  margin: 0;
+  text-box: trim-both cap alphabetic;
+}
+:where(#s38, [data-leaf="s38"]) .s1-subtitle{
+  font-family: Calibri, Carlito, Arial, sans-serif;
+  font-size: 28px;
+  font-weight: 400;
+  color: #303030;
+  margin: 0;
+  text-box: trim-both cap alphabetic;
+}
+:where(#s38, [data-leaf="s38"]) .s1-subtitle:not(.s1-subtitle--regular){ margin-top: 24px; }
+:where(#s38, [data-leaf="s38"]) .s1-video-wrap{
+  position: relative;
+  width: auto;                  /* follows the height via aspect-ratio */
+  height: 360px;
+  aspect-ratio: 16 / 9;
+  flex-shrink: 1;
+  min-height: 0;
+}
+:where(#s38, [data-leaf="s38"]) .s1-video-clip{
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+:where(#s38, [data-leaf="s38"]) .s1-video{
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  /* Per-character fit shim - no-op defaults; this page's clips carry no
+     `fit` entry. Canonical template media rule (align 2026-10-13). */
+  transform: translateY(var(--char-shift-y, 0px)) scale(var(--char-scale, 1));
+  transform-origin: center center;
+  pointer-events: none;   /* decorative - nothing here is interactive */
+}
+:where(#s38, [data-leaf="s38"]) .scq-question{
+  position: absolute; top: 139px; right: 40px;
+  width: 1188px; height: auto;
+}
+:where(#s38, [data-leaf="s38"]) .scq-img{
+  position: absolute; left: 0; top: 0;
+  width: 380px; height: 380px; padding: 8px;
+}
+:where(#s38, [data-leaf="s38"]) .scq-img-inner{
+  width: 100%; height: 100%;
+  position: relative;
+  background: #f2f2f2; border: 0.5px solid rgba(174, 174, 174, 0.5);
+  border-radius: 16px; overflow: hidden;
+}
+:where(#s38, [data-leaf="s38"]) .scq-img-inner img{
+  width: 100%; height: 100%;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+}
+:where(#s38, [data-leaf="s38"]) .scq-qtext{
+  position: absolute; right: 0; top: 0;
+  width: 792px; height: auto;
+  display: flex; flex-direction: column; justify-content: flex-start; gap: 0;
+  padding-top: 16px;
+  font-family: Calibri, Carlito, Arial, sans-serif;
+  font-size: 24px; font-weight: 700; color: #303030;
+  text-align: right; direction: rtl; line-height: normal;
+}
+:where(#s38, [data-leaf="s38"]) .scq-answers{
+  position: absolute; right: 0; top: 100px;
+  /* fit-content + a 604px ceiling: the column sizes itself to its
+     WIDEST option and `align-items: stretch` gives every other capsule
+     that same width, so a screen never renders a slab wider than its
+     longest distractor needs. The cap preserves the long-sentence
+     screens, whose text still wraps at 604 exactly as before. Producer
+     instruction 2026-08-19 — see part 01 css for the full reasoning. */
+  width: fit-content; max-width: 604px;
+  display: flex; flex-direction: column; gap: 12px;
+}
+:where(#s38, [data-leaf="s38"]) .scq-opt{
+  /* auto, NOT fixed — the column decides the shared width and a fixed
+     width here would block its `stretch`. */
+  width: auto; min-height: 46px;
+  border: 2px solid var(--subject-500); border-radius: 1000px;
+  background: #fff; padding: 7px 20px;
+  display: flex; align-items: center; gap: 10px;
+  direction: rtl; cursor: pointer;
+  font-family: Calibri, Carlito, Arial, sans-serif;
+  overflow: visible;
+}
+:where(#s38, [data-leaf="s38"]) .scq-opt-text{
+  flex: 1; text-align: right;
+  font-size: 22px; font-weight: 400; color: #303030; line-height: 1.1;
+}
+:where(#s38, [data-leaf="s38"]) .scq-opt:focus-visible{ outline: 2px solid var(--subject-700); outline-offset: 2px; }
+:where(#s38, [data-leaf="s38"]) .scq-opt:disabled{ cursor: default; }
+:where(#s38, [data-leaf="s38"]) .scq-opt.correct{ background: #edf8ed; border: 2px solid #609e12; }
+:where(#s38, [data-leaf="s38"]) .scq-opt.wrong{ background: #fff0f4; border: 2px solid #b20010; }
+:where(#s38, [data-leaf="s38"]) .scq-radio{
+  width: 22px; height: 22px; flex-shrink: 0;
+  border: 2px solid var(--subject-500); border-radius: 1000px;
+  position: relative; box-sizing: border-box;
+  order: -1;
+}
+:where(#s38, [data-leaf="s38"]) .scq-opt.selected .scq-radio{ background: var(--subject-500); }
+:where(#s38, [data-leaf="s38"]) .scq-opt.correct .scq-radio{ background: #609e12; border-color: #609e12; }
+:where(#s38, [data-leaf="s38"]) .scq-opt.wrong .scq-radio{ background: #b20010; border-color: #b20010; }
+:where(#s38, [data-leaf="s38"]) .scq-opt.correct .scq-radio::after, :where(#s38, [data-leaf="s38"]) .scq-opt.wrong .scq-radio::after{
+  content: ''; position: absolute; left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+  background-repeat: no-repeat; background-position: center; background-size: contain;
+}
+:where(#s38, [data-leaf="s38"]) .scq-opt.correct .scq-radio::after{
+  width: 13px; height: 11px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 12' fill='none'%3E%3Cpath d='M4.52036 12C4.12296 12.0002 3.74183 11.8126 3.46106 11.4787L0.258452 7.67744C-0.0861507 7.26814 -0.0861507 6.60467 0.258452 6.19536C0.603165 5.78619 1.16194 5.78619 1.50666 6.19536L4.52036 9.77374L12.4933 0.306878C12.8381 -0.102293 13.3968 -0.102293 13.7415 0.306878C14.0862 0.716179 14.0862 1.37966 13.7415 1.78896L5.57966 11.4787C5.29889 11.8126 4.91776 12.0002 4.52036 12Z' fill='white'/%3E%3C/svg%3E");
+}
+:where(#s38, [data-leaf="s38"]) .scq-opt.wrong .scq-radio::after{
+  width: 11px; height: 11px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none'%3E%3Cpath d='M13.6743 0.325691C13.4657 0.117151 13.1828 0 12.8879 0C12.5929 0 12.31 0.117151 12.1014 0.325691L7 5.42709L1.8986 0.325691C1.69 0.117151 1.40711 0 1.11215 0C0.817183 0 0.534294 0.117151 0.325691 0.325691C0.117151 0.534294 0 0.817183 0 1.11215C0 1.40711 0.117151 1.69 0.325691 1.8986L5.42709 7L0.325691 12.1014C0.117151 12.31 0 12.5929 0 12.8879C0 13.1828 0.117151 13.4657 0.325691 13.6743C0.534294 13.8829 0.817183 14 1.11215 14C1.40711 14 1.69 13.8829 1.8986 13.6743L7 8.57291L12.1014 13.6743C12.31 13.8829 12.5929 14 12.8879 14C13.1828 14 13.4657 13.8829 13.6743 13.6743C13.8829 13.4657 14 13.1828 14 12.8879C14 12.5929 13.8829 12.31 13.6743 12.1014L8.57291 7L13.6743 1.8986C13.8829 1.69 14 1.40711 14 1.11215C14 0.817183 13.8829 0.534294 13.6743 0.325691Z' fill='white'/%3E%3C/svg%3E");
+}
+:where(#s38, [data-leaf="s38"]) .mcq-check{
+  width: 20px; height: 20px; flex-shrink: 0;
+  border: 2px solid var(--subject-500); border-radius: 2px;
+  position: relative; box-sizing: border-box;
+  background: transparent;
+  order: -1;
+}
+:where(#s38, [data-leaf="s38"]) .scq-opt.selected .mcq-check{ background: var(--subject-500); border-color: var(--subject-500); }
+:where(#s38, [data-leaf="s38"]) .scq-opt.correct .mcq-check{ background: #609e12; border-color: #609e12; }
+:where(#s38, [data-leaf="s38"]) .scq-opt.wrong .mcq-check{ background: #b20010; border-color: #b20010; }
+:where(#s38, [data-leaf="s38"]) .scq-opt.selected .mcq-check::after, :where(#s38, [data-leaf="s38"]) .scq-opt.correct .mcq-check::after, :where(#s38, [data-leaf="s38"]) .scq-opt.wrong .mcq-check::after{
+  content: ''; position: absolute; left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+  width: 13px; height: 9px;
+  background-repeat: no-repeat; background-position: center; background-size: contain;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12.7274 9.18767' fill='none'%3E%3Cpath d='M4.10955 9.18763C3.74828 9.18778 3.4018 9.04418 3.14655 8.78851L0.23509 5.87812C-0.0781857 5.56475 -0.0781857 5.05677 0.23509 4.74339C0.548465 4.43012 1.05645 4.43012 1.36982 4.74339L4.10955 7.48312L11.3577 0.234956C11.6711 -0.0783188 12.1791 -0.0783188 12.4925 0.234956C12.8057 0.548332 12.8057 1.05631 12.4925 1.36969L5.07255 8.78851C4.81731 9.04418 4.47083 9.18778 4.10955 9.18763Z' fill='white'/%3E%3C/svg%3E");
+}
+:where(#s38, [data-leaf="s38"]) .scq-popup{
+  position: absolute;
+  left: 2px; bottom: 76px;
+  width: 426px;
+  height: auto;
+  padding: 24px; border: 0.3px solid #aeaeae;   /* Figma Popup Feedback 525:9012: stroke Natural/600 0.3px, padding 24 (QA 2026-10-19) */
+  border-radius: 12px;
+  box-shadow: none;   /* QA 2026-10-19 (Chen): no shadow on feedback popups */
+  display: flex; flex-direction: column; gap: 4px;
+  direction: rtl; z-index: 50;
+  cursor: move;
+}
+:where(#s38, [data-leaf="s38"]) .scq-popup.hidden{ display: none !important; }
+:where(#s38, [data-leaf="s38"]) .scq-popup-header{
+  display: flex; align-items: flex-start; gap: 8px;
+  direction: ltr;
+  width: 100%;
+}
+:where(#s38, [data-leaf="s38"]) .scq-popup-title{
+  color: #303030;
+  flex: 1;
+  font-family: Calibri, Carlito, Arial, sans-serif;
+  font-size: 20px; font-weight: 700;
+  text-align: right; direction: rtl;
+  line-height: normal; margin: 0;
+  padding-top: 4px;
+}
+:where(#s38, [data-leaf="s38"]) .scq-popup-body{ direction: rtl; }
+:where(#s38, [data-leaf="s38"]) .scq-popup-body p{
+  font-family: Calibri, Carlito, Arial, sans-serif;
+  font-size: 20px; font-weight: 400; color: #303030;
+  text-align: right; direction: rtl;
+  line-height: normal; margin: 0 0 4px;
+}
+:where(#s38, [data-leaf="s38"]) .scq-popup-body p:last-child{ margin-bottom: 0; }
+:where(#s38, [data-leaf="s38"]) .scq-popup-body .frac, :where(#s38, [data-leaf="s38"]) .scq-popup-body .eq-row, :where(#s38, [data-leaf="s38"]) .scq-popup-body .s19-eq-sign, :where(#s38, [data-leaf="s38"]) .scq-popup-body .eq-table th, :where(#s38, [data-leaf="s38"]) .scq-popup-body .eq-table td{ font-size: 20px; }
+:where(#s38, [data-leaf="s38"]) .eq-table{
+  width: 322px;
+  table-layout: fixed;
+  border-collapse: collapse;
+  margin: 8px 0;
+  direction: rtl;
+  font-family: Calibri, Carlito, Arial, sans-serif; font-size: 20px;
+}
+:where(#s38, [data-leaf="s38"]) .eq-table th, :where(#s38, [data-leaf="s38"]) .eq-table td{
+  height: 38px;
+  border: 1px solid #c9ced8;
+  padding: 6px 12px;
+  text-align: center;
+  line-height: 1.2;
+}
+:where(#s38, [data-leaf="s38"]) .eq-table th{ background: #f2f2f2; color: #303030; font-weight: 600; }
+:where(#s38, [data-leaf="s38"]) .eq-table td{ background: #fff; color: #303030; font-weight: 400; }
+:where(#s38, [data-leaf="s38"]) .frac{
+  display: inline-flex; flex-direction: column; align-items: center;
+  vertical-align: middle; font-size: 20px; line-height: 1.15;
+}
+:where(#s38, [data-leaf="s38"]) .frac-num, :where(#s38, [data-leaf="s38"]) .frac-den{ display: block; padding: 0 3px; }
+:where(#s38, [data-leaf="s38"]) .frac-num{ border-bottom: 2px solid currentColor; }
+:where(#s38, [data-leaf="s38"]) .s19-eq-row{ display: inline-flex; align-items: center; gap: 6px; }
+:where(#s38, [data-leaf="s38"]) .s19-eq-sign{ font-size: 20px; }
+:where(#s38, [data-leaf="s38"]) .img-zoom-btn{
+  position: absolute; top: 10px; right: 10px; z-index: 5;
+  width: 44px; height: 44px; border-radius: 50%;
+  background: #fff; border: 2px solid var(--subject-500);
+  display: flex; align-items: center; justify-content: center;
+  padding: 0; cursor: pointer; color: var(--subject-500);
+}
+:where(#s38, [data-leaf="s38"]) .img-zoom-btn:hover{ background: var(--subject-500); color: #fff; }
+:where(#s38, [data-leaf="s38"]) .img-zoom-btn:focus-visible{ outline: 2px solid var(--subject-700); outline-offset: 2px; }
+:where(#s38, [data-leaf="s38"]) .img-zoom-btn__icon{ width: 20px; height: 20px; display: block; }
+:where(#s38, [data-leaf="s38"]) .zoom-img-inner{ display: block; width: 100%; height: 100%; }
+:where(#s38, [data-leaf="s38"]) .img-zoom-modal{
+  position: absolute; inset: 0;
+  z-index: 60;
+  display: flex; align-items: center; justify-content: center;
+}
+:where(#s38, [data-leaf="s38"]) .img-zoom-modal.hidden{ display: none !important; }
+:where(#s38, [data-leaf="s38"]) .img-zoom-backdrop{
+  position: absolute; inset: 0;
+  background: rgba(255, 255, 255, 0.78);
+}
+:where(#s38, [data-leaf="s38"]) .img-zoom-panel{
+  position: relative; z-index: 1;
+  width: 660px; height: 660px;
+  background: #fff; border-radius: 24px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  box-sizing: border-box;
+  padding: 24px;
+  display: flex; align-items: center; justify-content: center;
+}
+:where(#s38, [data-leaf="s38"]) #img-zoom-stage{
+  width: 100%; height: 100%;
+  max-width: 100%; max-height: 100%;
+  display: flex; align-items: center; justify-content: center;
+}
+:where(#s38, [data-leaf="s38"]) #img-zoom-stage img{ max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; display: block; }
+:where(#s38, [data-leaf="s38"]) #img-zoom-stage .zoom-img-inner{ display: flex; align-items: center; justify-content: center; }
+:where(#s38, [data-leaf="s38"]) .img-zoom-close-btn{
+  position: absolute; top: 16px; left: 16px; /* top-left per spec, regardless of RTL */
+  width: 44px; height: 44px; border-radius: 50%;
+  background: #fff; border: 2px solid var(--subject-500);
+  display: flex; align-items: center; justify-content: center;
+  padding: 0; cursor: pointer; color: var(--subject-500);
+}
+:where(#s38, [data-leaf="s38"]) .img-zoom-close-btn:hover{ background: var(--subject-500); color: #fff; }
+:where(#s38, [data-leaf="s38"]) .img-zoom-close-btn:focus-visible{ outline: 2px solid var(--subject-700); outline-offset: 2px; }
+:where(#s38, [data-leaf="s38"]) .img-zoom-close-btn svg{ width: 15px; height: 15px; display: block; }
+:where(#s38, [data-leaf="s38"]) .s9-text-col{
+  position: absolute; right: 0; top: 0;
+  width: 792px;
+  display: flex; flex-direction: column; gap: 16px;
+  direction: rtl;
+}
+:where(#s38, [data-leaf="s38"]) .s9-text-col .scq-qtext{ position: static; width: auto; padding-top: 0; }
+:where(#s38, [data-leaf="s38"]) .s9-intro{
+  font-family: Calibri, Carlito, Arial, sans-serif;
+  font-size: 24px; font-weight: 400; color: #222;
+  text-align: right; direction: rtl; line-height: 1.4;
+  margin: 0;
+}
+:where(#s38, [data-leaf="s38"]) .viq-input-frac{
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  align-self: flex-start;
+  margin-top: 8px;
+}
+:where(#s38, [data-leaf="s38"]) .viq-field{
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: 6px;
+  width: 96px; height: 52px;
+  box-sizing: border-box;
+  border: 1.5px solid rgba(174, 174, 174, 0.5); border-radius: 10px;
+  background: #fff;
+  /* Value-then-icon must hold regardless of the ambient direction of
+     whatever row/table embeds this field (S4's table is intentionally RTL) —
+     otherwise RTL flex reverses the child order and the icon renders on the
+     wrong side of the value. */
+  direction: ltr;
+}
+:where(#s38, [data-leaf="s38"]) .viq-field:focus-within{ border-color: var(--subject-500); }
+:where(#s38, [data-leaf="s38"]) .viq-field.correct{ border-color: #609e12; }
+:where(#s38, [data-leaf="s38"]) .viq-field.error{ border-color: #b20010; }
+:where(#s38, [data-leaf="s38"]) .viq-input-box{
+  /* Not flex-grow: the value and its icon must sit as one tight, centred
+     group (Figma's "Slot" — text + icon, gap 6px, centred as a unit), not
+     stretched apart with the icon shoved to the box's far edge. */
+  flex: 0 0 auto; width: 4ch; min-width: 0; height: 100%;
+  border: none; background: transparent;
+  font-family: Calibri, Carlito, Arial, sans-serif; font-weight: 700; font-size: 24px;
+  text-align: center; color: #303030;
+}
+:where(#s38, [data-leaf="s38"]) .viq-input-box::-webkit-inner-spin-button, :where(#s38, [data-leaf="s38"]) .viq-input-box::-webkit-outer-spin-button{ -webkit-appearance: none; margin: 0; }
+:where(#s38, [data-leaf="s38"]) .viq-input-box{ -moz-appearance: textfield; }
+:where(#s38, [data-leaf="s38"]) .viq-input-box:focus{ outline: none; }
+:where(#s38, [data-leaf="s38"]) .viq-input-box:disabled{ color: #303030; opacity: 1; }
+:where(#s38, [data-leaf="s38"]) .viq-input-ico{
+  flex: 0 0 16px; width: 16px; height: 16px;
+  display: flex; align-items: center; justify-content: center;
+  pointer-events: none;
+}
+:where(#s38, [data-leaf="s38"]) .viq-input-ico:empty{ display: none; }
+:where(#s38, [data-leaf="s38"]) .viq-input-ico svg{ display: block; }
+:where(#s38, [data-leaf="s38"]) .viq-input-line{ width: 72px; height: 2px; background: #222; }
+:where(#s38, [data-leaf="s38"]) .scq-hint{
+  position: absolute;
+  bottom: 15px; left: 180px; /* Figma 638.5: bar top (align 2026-10-13) */
+  z-index: 12;
+  height: 39px; min-width: 140px;
+  padding: 0 20px;
+  background: #fff; border: 1px solid var(--subject-700); border-radius: 1000px;
+  color: var(--subject-500);
+  font-family: Calibri, Carlito, Arial, sans-serif; font-size: 20px; font-weight: 400;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  cursor: pointer; direction: rtl;
+}
+:where(#s38, [data-leaf="s38"]) .scq-hint:hover{ font-weight: 600; }
+:where(#s38, [data-leaf="s38"]) .scq-hint:disabled{
+  border-color: #aeaeae; color: #aeaeae; cursor: default; font-weight: 400;
+}
+:where(#s38, [data-leaf="s38"]) .scq-hint:disabled .scq-hint-icon{ color: #aeaeae; }
+:where(#s38, [data-leaf="s38"]) .scq-hint-icon{ width: 26px; height: 22.288px; flex-shrink: 0; color: var(--subject-500); }
+:where(#s38, [data-leaf="s38"]) .scq-hint-overlay{
+  position: absolute; inset: 0;
+  z-index: 60;
+  background: rgba(255, 255, 255, 0.78);
+  display: flex; align-items: center; justify-content: center;
+}
+:where(#s38, [data-leaf="s38"]) .scq-hint-overlay.hidden{ display: none !important; }
+:where(#s38, [data-leaf="s38"]) .scq-hint-popup{
+  background: var(--subject-500); border-radius: 48px;
+  padding: 40px;
+  display: flex; flex-direction: column; align-items: center; gap: 24px;
+  width: 546px; max-width: 92%;
+}
+:where(#s38, [data-leaf="s38"]) .scq-hint-text{
+  width: 462px; max-width: 100%; direction: rtl;
+  display: flex; flex-direction: column; gap: 24px;
+  color: #fff;
+}
+:where(#s38, [data-leaf="s38"]) .scq-hint-title{
+  width: 100%; text-align: right; position: relative;
+  padding-right: 56px;
+  font-family: Calibri, Carlito, Arial, sans-serif; font-weight: 700; font-size: 32px;
+  color: #fff; line-height: normal; margin: 0;
+}
+:where(#s38, [data-leaf="s38"]) .scq-hint-title-icon{
+  position: absolute; right: 0; top: 50%; transform: translateY(-50%);
+  width: 32px; height: 27.4px; display: block;
+}
+:where(#s38, [data-leaf="s38"]) .scq-hint-body{
+  width: 100%; text-align: right;
+  font-family: Calibri, Carlito, Arial, sans-serif; font-weight: 400; font-size: 24px;
+  color: #fff; line-height: normal;
+}
+:where(#s38, [data-leaf="s38"]) .scq-hint-body p{ margin: 0 0 12px; }
+:where(#s38, [data-leaf="s38"]) .scq-hint-body p:last-child{ margin-bottom: 0; }
+:where(#s38, [data-leaf="s38"]) .scq-hint-close{
+  width: 196px; padding: 16px 40px;
+  border: none; border-radius: 1000px; background: #fff;
+  color: #303030;
+  font-family: Calibri, Carlito, Arial, sans-serif; font-size: 22px; font-weight: 400;
+  cursor: pointer; white-space: nowrap;
+}
+:where(#s38, [data-leaf="s38"]) .scq-hint-close:hover{ font-weight: 600; }
+:where(#s38, [data-leaf="s38"]) .scq-popup-actions{
+  display: flex;
+  justify-content: flex-start;   /* RTL popup → anchors to the right edge */
+  align-items: center;
+  margin-top: 20px;
+}
+:where(#s38, [data-leaf="s38"]) .scq-popup-actions:empty{ margin-top: 0; }
+:where(#s38, [data-leaf="s38"]) .popup-action{
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 39px;                  /* Figma exact; pinned, not derived */
+  padding: 7.5px 20px;
+  line-height: 22px;
+  flex: 0 0 auto; width: auto;
+  border: 1px solid #484848; border-radius: 1000px; background: #fff;
+  color: #303030;
+  font-family: Calibri, Carlito, Arial, sans-serif; font-size: 20px; font-weight: 400;
+  direction: rtl; white-space: nowrap;
+  cursor: pointer;               /* overrides .scq-popup's cursor: move */
+}
+:where(#s38, [data-leaf="s38"]) .popup-action:hover{ font-weight: 600; }
+:where(#s38, [data-leaf="s38"]) .s26-input-row{
+  display: flex; flex-direction: row; align-items: center; gap: 12px;
+  direction: rtl; margin-top: 8px;
+}
+:where(#s38, [data-leaf="s38"]) .s26-input-label{
+  font-family: Calibri, Carlito, Arial, sans-serif; font-size: 22px; font-weight: 400; color: #222;
+}
+#s38{ background: #fff; }
+:where(#s38, [data-leaf="s38"]) .s1-subtitle--regular{ font-size: 28px; font-weight: 600; }
+:where(#s38, [data-leaf="s38"]) .s1-table{ width: 380px; margin: 8px 0; }
+:where(#s38, [data-leaf="s38"]) .s1-table th, :where(#s38, [data-leaf="s38"]) .s1-table td{ width: 50%; }
+:where(#s38, [data-leaf="s38"]) .dq-dropdown-wrap{ position: relative; display: inline-flex; }
+:where(#s38, [data-leaf="s38"]) .dq-btn{
+  display: flex; flex-direction: row; align-items: center;
+  direction: ltr; /* chevron left, text right */
+  gap: 10px;
+  width: 150px; height: 40px;
+  padding: 0 12px;
+  background: #fff;
+  border: 1px solid rgba(174, 174, 174, 0.5);
+  border-radius: 10px;
+  cursor: pointer;
+  overflow: hidden;
+}
+:where(#s38, [data-leaf="s38"]) .dq-btn:disabled{ cursor: default; }
+:where(#s38, [data-leaf="s38"]) .dq-btn[aria-expanded="true"]{
+  border: 1.5px solid var(--subject-500);
+  position: relative; z-index: 31;
+}
+:where(#s38, [data-leaf="s38"]) .dq-chevron{ flex-shrink: 0; width: 16px; height: 8px; display: block; }
+:where(#s38, [data-leaf="s38"]) .dq-selected{
+  flex: 1; min-width: 0;
+  font-family: Calibri, Carlito, Arial, sans-serif;
+  font-size: 18px; font-weight: 400; color: #303030;
+  text-align: right; direction: rtl;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  line-height: normal;
+}
+:where(#s38, [data-leaf="s38"]) .dq-btn[data-empty="true"] .dq-selected{ opacity: 0.5; }
+:where(#s38, [data-leaf="s38"]) .dq-btn.dq-correct{ border: 1.5px solid #609e12; background: #edf8ed; }
+:where(#s38, [data-leaf="s38"]) .dq-btn.dq-wrong{ border: 1.5px solid rgba(220, 53, 69, 0.6); background: #fff5f5; }
+:where(#s38, [data-leaf="s38"]) .dq-check-ico, :where(#s38, [data-leaf="s38"]) .dq-wrong-ico{ flex-shrink: 0; width: 13px; height: 11px; display: block; }
+:where(#s38, [data-leaf="s38"]) .dq-list{
+  position: absolute;
+  top: calc(100% - 8px); left: 0;
+  width: 150px;
+  background: #fff;
+  border: 1px solid rgba(174, 174, 174, 0.5);
+  border-radius: 8px;
+  padding: 16px 8px 8px;
+  list-style: none; margin: 0;
+  z-index: 30;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.10);
+  direction: rtl;
+}
+:where(#s38, [data-leaf="s38"]) #dq-list-3, :where(#s38, [data-leaf="s38"]) #dq-list-4{
+  top: auto; bottom: calc(100% - 8px);
+  padding: 8px 8px 16px;
+}
+:where(#s38, [data-leaf="s38"]) .dq-list.hidden{ display: none; }
+:where(#s38, [data-leaf="s38"]) .dq-option{
+  padding: 8px 12px; border-radius: 8px;
+  font-family: Calibri, Carlito, Arial, sans-serif;
+  font-size: 18px; font-weight: 400; color: #303030;
+  text-align: center; cursor: pointer; white-space: nowrap;
+}
+:where(#s38, [data-leaf="s38"]) .dq-option:hover{ background: var(--subject-300); }
+:where(#s38, [data-leaf="s38"]) .dq-option + .dq-option{ position: relative; margin-top: 12px; }
+:where(#s38, [data-leaf="s38"]) .dq-option + .dq-option::before{
+  content: ''; position: absolute;
+  top: -6px; left: 8px; right: 8px; height: 1px;
+  background: #d9d9d9; border-radius: 999px;
+}
+:where(#s38, [data-leaf="s38"]) .s2-ref-table{ width: 380px; margin: 4px 0; align-self: flex-start; }
+:where(#s38, [data-leaf="s38"]) .s2-ref-table th, :where(#s38, [data-leaf="s38"]) .s2-ref-table td{ width: 50%; }
+:where(#s38, [data-leaf="s38"]) .s4-table{ width: 520px; margin: 8px 0; }
+:where(#s38, [data-leaf="s38"]) .s4-table th:nth-child(1), :where(#s38, [data-leaf="s38"]) .s4-table td:nth-child(1){ width: 45%; }
+:where(#s38, [data-leaf="s38"]) .s4-table th:nth-child(2), :where(#s38, [data-leaf="s38"]) .s4-table td:nth-child(2){ width: 20%; }
+:where(#s38, [data-leaf="s38"]) .s4-table th:nth-child(3), :where(#s38, [data-leaf="s38"]) .s4-table td:nth-child(3){ width: 35%; }
+:where(#s38, [data-leaf="s38"]) .s4-table th, :where(#s38, [data-leaf="s38"]) .s4-table td{ height: auto; min-height: 48px; padding: 8px; }
+:where(#s38, [data-leaf="s38"]) .viq-field.s4-table-input{ width: 84px; height: 40px; }
+:where(#s38, [data-leaf="s38"]) .q-intro-wide{ position: absolute; top: 0; right: 0; width: 1188px; }
+:where(#s38, [data-leaf="s38"]) .tf-rows{ display: flex; flex-direction: column; gap: 20px; width: 100%; }
+:where(#s38, [data-leaf="s38"]) .tf-row{
+  display: flex; flex-direction: row; align-items: center;
+  gap: 40px; direction: rtl;
+}
+:where(#s38, [data-leaf="s38"]) .tf-text{
+  flex: 1 0 0; min-width: 0;
+  font-family: Calibri, Carlito, Arial, sans-serif; font-size: 24px; font-weight: 400; color: #303030;
+  text-align: right; line-height: normal;
+  /* Hanging indent: line 1 sits flush with the tf-num label (pulled
+     back out via the negative text-indent); any wrapped/broken line
+     after it inherits the padding-right without the offset, landing
+     flush under where the SENTENCE text itself starts, not under the
+     "N." label. Producer request, 2026-08-12 (row 5's own manual
+     `<br>`) — width matches this project's measured "N. " label. */
+  padding-right: 24px;
+  text-indent: -24px;
+}
+:where(#s38, [data-leaf="s38"]) .tf-num{ color: var(--subject-500); font-weight: 700; }
+:where(#s38, [data-leaf="s38"]) .tf-toggle{ display: flex; flex-direction: row; gap: 12px; flex-shrink: 0; align-items: center; }
+:where(#s38, [data-leaf="s38"]) .tf-opt{ width: 150px; min-height: 34px; padding: 4px 16px; gap: 8px; }
+:where(#s38, [data-leaf="s38"]) .tf-opt .scq-opt-text{ white-space: nowrap; }
+:where(#s38, [data-leaf="s38"]) .progress-question{
+  position: absolute; top: 16px; left: 50%; transform: translateX(-50%);
+  display: flex; align-items: flex-start; justify-content: center;
+  gap: 4px; direction: rtl; z-index: 20;
+}
+:where(#s38, [data-leaf="s38"]) .progress-question__item{
+  display: flex; flex-direction: column; align-items: center;
+  gap: 8px; width: 43px; flex: 0 0 auto;
+}
+:where(#s38, [data-leaf="s38"]) .progress-question__connector{
+  display: flex; align-items: center; justify-content: center;
+  padding-top: 11.5px; width: 64px; flex: 0 0 auto;
+}
+:where(#s38, [data-leaf="s38"]) .progress-question__connector-line{
+  width: 100%; height: 1.5px; border-radius: 2px;
+  background: #ececec;
+}
+:where(#s38, [data-leaf="s38"]) .progress-question__connector--visited .progress-question__connector-line{
+  background: rgba(0, 0, 0, 0.6);
+}
+:where(#s38, [data-leaf="s38"]) .progress-question__icon{
+  position: relative;
+  width: 24px; height: 24px; flex: 0 0 24px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 1.5px #ececec;
+}
+:where(#s38, [data-leaf="s38"]) .progress-question__icon::after{
+  content: ''; position: absolute; inset: 0; margin: auto;
+  width: 7.2px; height: 7.2px; border-radius: 50%;
+  background: #d9d9d9; box-shadow: 0 0 0 1px #ececec;
+}
+:where(#s38, [data-leaf="s38"]) .progress-question__icon-check, :where(#s38, [data-leaf="s38"]) .progress-question__icon-x{
+  display: none;
+  position: absolute; inset: 0; margin: auto;
+  color: #fff;
+}
+:where(#s38, [data-leaf="s38"]) .progress-question__icon-check{ width: 12.7px; height: 9.2px; }
+:where(#s38, [data-leaf="s38"]) .progress-question__icon-x{ width: 10px; height: 10px; }
+:where(#s38, [data-leaf="s38"]) .progress-question__icon--current{
+  background: var(--subject-300); box-shadow: none;
+}
+:where(#s38, [data-leaf="s38"]) .progress-question__icon--current::before{
+  content: ''; position: absolute; inset: 0; margin: auto;
+  width: 19.2px; height: 19.2px; border-radius: 50%;
+  background: #fff; box-shadow: 0 0 0 2px var(--subject-500);
+}
+:where(#s38, [data-leaf="s38"]) .progress-question__icon--current::after{
+  background: var(--subject-500); box-shadow: none;
+  z-index: 1;
+}
+:where(#s38, [data-leaf="s38"]) .progress-question__icon--correct, :where(#s38, [data-leaf="s38"]) .progress-question__icon--incorrect{
+  background: var(--subject-500); box-shadow: none;
+}
+:where(#s38, [data-leaf="s38"]) .progress-question__icon--correct::after, :where(#s38, [data-leaf="s38"]) .progress-question__icon--incorrect::after{ content: none; }
+:where(#s38, [data-leaf="s38"]) .progress-question__icon--correct .progress-question__icon-check{ display: block; }
+:where(#s38, [data-leaf="s38"]) .progress-question__icon--incorrect .progress-question__icon-x{ display: block; }
+:where(#s38, [data-leaf="s38"]) .progress-question__label{
+  font-family: Calibri, Carlito, Arial, sans-serif;
+  font-size: 15px; font-weight: 400; color: #ececec;
+  text-align: right; white-space: nowrap; line-height: normal;
+}
+:where(#s38, [data-leaf="s38"]) .progress-question__label--visited{ color: #222; text-align: center; }
+:where(#s38, [data-leaf="s38"]).screen video, :where(#s38, [data-leaf="s38"]) .screen video{
+  border: 0;
+  outline: 0;
+  box-shadow: none;
+  clip-path: inset(2px);
+}
+:where(#s38, [data-leaf="s38"]) .scq-hint-body p.bullet, :where(#s38, [data-leaf="s38"]) .scq-popup-body p.bullet{ position: relative; padding-inline-start: 22px; }
+:where(#s38, [data-leaf="s38"]) .scq-hint-body p.bullet::before, :where(#s38, [data-leaf="s38"]) .scq-popup-body p.bullet::before{ content: "•"; position: absolute; inset-inline-start: 4px; }
+:where(#s38, [data-leaf="s38"]) .s1-yt, :where(#s38, [data-leaf="s38"]) .s1-yt iframe{ width: 100%; height: 100%; display: block; border: 0; }
+:where(#s38, [data-leaf="s38"]) .scq-popup:has(.popup-action) .scq-popup-body p:last-child{ text-box-trim: trim-end; text-box-edge: cap alphabetic; }
+/* s38/css/motion.css */
+:root{
+  /* Screen-reveal tokens */
+  --m-reveal-duration: 600ms;
+  --m-reveal-stagger: 180ms;
+  --m-distance: 16px;    /* float travel — shared by float-in/out keyframes */
+  --m-ease: ease;
+  /* Popup-motion tokens */
+  --m-popup-duration: 260ms;
+  --m-popup-exit-duration: 200ms;  /* outside-dismiss fade-out ONLY */
+}
+@keyframes m-fade-in{
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes m-float-in{
+  from { opacity: 0; transform: translateY(var(--m-distance)); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes m-fade-out{
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+@keyframes m-float-out{
+  from { opacity: 1; transform: translateY(0); }
+  to   { opacity: 0; transform: translateY(calc(var(--m-distance) * -1)); }
+}
+:where(#s38, [data-leaf="s38"]).screen.m-animate [data-reveal], :where(#s38, [data-leaf="s38"]) .screen.m-animate [data-reveal]{
+  animation: m-float-in var(--m-reveal-duration) var(--m-ease) both;
+}
+:where(#s38, [data-leaf="s38"]).screen.m-animate [data-reveal="2"], :where(#s38, [data-leaf="s38"]) .screen.m-animate [data-reveal="2"]{ animation-delay: var(--m-reveal-stagger); }
+:where(#s38, [data-leaf="s38"]).screen.m-animate [data-reveal="3"], :where(#s38, [data-leaf="s38"]) .screen.m-animate [data-reveal="3"]{ animation-delay: calc(var(--m-reveal-stagger) * 2); }
+:where(#s38, [data-leaf="s38"]).screen.m-animate [data-reveal="4"], :where(#s38, [data-leaf="s38"]) .screen.m-animate [data-reveal="4"]{ animation-delay: calc(var(--m-reveal-stagger) * 3); }
+:where(#s38, [data-leaf="s38"]).screen.m-animate.m-hold [data-reveal], :where(#s38, [data-leaf="s38"]) .screen.m-animate.m-hold [data-reveal]{
+  animation-play-state: paused;
+}
+:where(#s38, [data-leaf="s38"]).screen.m-animate [data-reveal][data-reveal-fade], :where(#s38, [data-leaf="s38"]) .screen.m-animate [data-reveal][data-reveal-fade]{
+  animation-name: m-fade-in;
+}
+:where(#s38, [data-leaf="s38"]) .m-popup:not(.hidden){
+  animation: m-fade-in var(--m-popup-duration) var(--m-ease) both;
+}
+@media (prefers-reduced-motion: reduce){
+:where(#s38, [data-leaf="s38"]).screen.m-animate [data-reveal], :where(#s38, [data-leaf="s38"]) .screen.m-animate [data-reveal], :where(#s38, [data-leaf="s38"]) .m-popup:not(.hidden){
+    animation: none !important;
+  }
+}
+/* s38/css/local.css */
+#s38 .s1-text{ text-align: right; align-self: flex-start; align-items: flex-start; width: 1100px; margin-inline-start: 40px; }
+#s38 .s1-title{ font-size: 40px; }
+#s38 .s1-subtitle{ font-weight: 700; margin-top: 24px; }
+#s38 .s1-content{ justify-content: flex-start; }
+#s38 .s1-video-wrap{ height: 405px; width: 720px; aspect-ratio: 16 / 9; /* Figma 5590-25441: 16:9 video ~56% of the canvas width, centred */ align-self: center; margin-block: auto; }
+:where(#s38, [data-leaf="s38"]) .vid-ph{ position: absolute; inset: 0; box-sizing: border-box; border: 2px dashed #8a8a8a; border-radius: 12px; background: #f4f4f4;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; color: #303030; }
+:where(#s38, [data-leaf="s38"]) .vid-ph-play{ width: 72px; height: 72px; padding: 0; border: 0; background: none; color: var(--subject-700, #00508a); cursor: pointer; border-radius: 50%; }
+:where(#s38, [data-leaf="s38"]) .vid-ph-play:focus-visible{ outline: 2px solid var(--subject-700, #00508a); outline-offset: 4px; }
+:where(#s38, [data-leaf="s38"]) .vid-ph-play svg{ width: 100%; height: 100%; display: block; }
+:where(#s38, [data-leaf="s38"]) .vid-ph-note{ margin: 0; font: 600 20px/1.35 Calibri, Carlito, Arial, sans-serif; text-align: center; }
+:where(#s38, [data-leaf="s38"]) .vid-ph-note span{ font-weight: 400; font-size: 16px; }
+:where(#s38, [data-leaf="s38"]) .vid-ph.played .vid-ph-note span{ color: #3a6b0a; }
+#s38 .s1-video-clip{ border-radius: 16px; }
+/* ===== s40 ===== */
+/* s40/css/style.css */
+
+
+
+
+
+:where(#s40, [data-leaf="s40"]) .hidden{ display: none !important; }
+
+
+
+:where(#s40, [data-leaf="s40"]).screen, :where(#s40, [data-leaf="s40"]) .screen{
+  position: absolute; inset: 0;
+  display: none; overflow: hidden;
+}
+:where(#s40, [data-leaf="s40"]).screen.active, :where(#s40, [data-leaf="s40"]) .screen.active{ display: block; }
+:where(#s40, [data-leaf="s40"]).screen::after, :where(#s40, [data-leaf="s40"]) .screen::after{
+  content: '';
+  position: absolute;
+  bottom: -2.5px; left: 0; right: 0; /* Figma 638.5: bar top (align 2026-10-13) */
+  height: 74px;
+  background: #fff;
+  border-top: 0.4px solid #AEAEAE;
+  pointer-events: none;
+  z-index: 9;
+}
+:where(#s40, [data-leaf="s40"]) .flag-btn{
+  /* Figma 227:7083: Report Problem at (32,32), 88x68, padding 10/4/8/4, so the circle sits at (57,42) (align 2026-10-13) */
+  position: absolute; top: 32px; left: 32px;
+  width: 88px;
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  background: none; border: none; padding: 10px 4px 8px; cursor: pointer;
+  z-index: 30;          /* above screen content + feedback bar */
+}
+:where(#s40, [data-leaf="s40"]) .flag-btn-icon{
+  position: relative;
+  width: 38px; height: 38px; flex-shrink: 0;
+  border-radius: 1000px;
+  overflow: hidden;
+  background: #ececec;
+  border: 0.5px solid rgba(0, 0, 0, 0.06);
+  color: #484848;               /* glyph colour — Natural, theme-independent */
+}
+:where(#s40, [data-leaf="s40"]) .flag-btn:hover .flag-btn-icon, :where(#s40, [data-leaf="s40"]) .flag-btn:focus-visible .flag-btn-icon{ /* icon ring + glyph = Subject/700 like the label (Figma Report Problem, design-system approved 2026-10-14) */
+  background: #fff;
+  border: 0.7px solid var(--subject-700);
+  color: var(--subject-700);    /* glyph follows the Subject token */
+}
+:where(#s40, [data-leaf="s40"]) .flag-btn-glyph{
+  position: absolute;
+  top: 11.74px;
+  left: calc(50% + 1px);
+  transform: translateX(-50%);
+  width: 12.34px; height: 17.63px;
+}
+:where(#s40, [data-leaf="s40"]) .flag-btn-glyph-pole, :where(#s40, [data-leaf="s40"]) .flag-btn-glyph-banner{ position: absolute; display: block; }
+:where(#s40, [data-leaf="s40"]) .flag-btn-glyph-pole{ inset: 0 93.38% 0 0; }
+:where(#s40, [data-leaf="s40"]) .flag-btn-glyph-banner{ inset: 3.49% 0 41.72% 0; }
+:where(#s40, [data-leaf="s40"]) .flag-btn-label{
+  font-family: Calibri, Carlito, Arial, sans-serif;
+  font-weight: 600; font-size: 14px; color: var(--subject-700); /* Figma Report Problem label = Subject/700, contrast 4.6:1 (was Subject/500, 3.0:1); producer decision 2026-10-13 */
+  text-align: center; width: 80px; line-height: normal;
+  direction: rtl; display: none;
+}
+:where(#s40, [data-leaf="s40"]) .flag-btn:hover .flag-btn-label, :where(#s40, [data-leaf="s40"]) .flag-btn:focus-visible .flag-btn-label{ display: block; }
+:where(#s40, [data-leaf="s40"]) .scq-back{
+  position: absolute;
+  bottom: 15px; /* Figma 638.5: bar top (align 2026-10-13) */
+  right: 34px; /* Figma 227:6830: bar padding 24 + Slot 10 = 34px from the canvas edge (align 2026-10-13) */
+  z-index: 12;
+  width: auto; min-width: 140px; height: 39px; padding: 0 40px;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid var(--subject-700); border-radius: 1000px; background: #fff;
+  color: var(--subject-700);
+  font-family: Calibri, Carlito, Arial, sans-serif; font-size: 20px; font-weight: 400;
+  cursor: pointer; direction: rtl; white-space: nowrap;
+}
+:where(#s40, [data-leaf="s40"]) .scq-back:hover{ font-weight: 600; border-width: 1.5px; }
+:where(#s40, [data-leaf="s40"]) .btn-continue{
+  position: absolute;
+  bottom: 15px; left: 34px; /* Figma 638.5: bar top (align 2026-10-13) */  /* true 39px-pill centering: (74-39)/2 = 17.5px. Figma 227:6830: 24 + 10 = 34px from the canvas edge (align 2026-10-13) */
+  z-index: 12;                /* above the ::after white bar (z-index 9) */
+  min-width: 140px;
+  height: 39px;
+  padding: 0 40px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--primary-action-gradient);
+  color: #fff;
+  border: none; border-radius: 1000px;
+  font-family: Calibri, Carlito, Arial, sans-serif;
+  font-size: 20px; font-weight: 400;
+  cursor: pointer; direction: rtl;
+  text-align: center; white-space: nowrap;
+}
+:where(#s40, [data-leaf="s40"]) .btn-continue:not(:disabled):hover{ font-weight: 600; }
+:where(#s40, [data-leaf="s40"]) .btn-continue.hidden{ display: none !important; }
+:where(#s40, [data-leaf="s40"]) .btn-continue:disabled{
+  background: #AEAEAE;
+  color: #303030;
+  cursor: not-allowed;
+  opacity: 1;
+}
+:where(#s40, [data-leaf="s40"]) .nav-label{ display: inline-grid; }
+:where(#s40, [data-leaf="s40"]) .nav-label::before{
+  content: attr(data-label);
+  grid-area: 1 / 1;
+  font-weight: 600;
+  block-size: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+:where(#s40, [data-leaf="s40"]) .nav-label > span{ grid-area: 1 / 1; }
+:where(#s40, [data-leaf="s40"]) .s1-content{
+  position: absolute;
+  inset: 0 0 71.5px 0; /* Figma 638.5: bar top (align 2026-10-13) */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+:where(#s40, [data-leaf="s40"]) .s1-text{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+:where(#s40, [data-leaf="s40"]) .s1-title{
+  font-family: Calibri, Carlito, Arial, sans-serif;
+  font-size: 40px;
+  font-weight: 700;
+  color: #303030;
+  margin: 0;
+}
+:where(#s40, [data-leaf="s40"]) .s1-subtitle{
+  font-family: Calibri, Carlito, Arial, sans-serif;
+  font-size: 28px;
+  font-weight: 400;
+  color: #303030;
+  margin: 0;
+}
+:where(#s40, [data-leaf="s40"]) .s1-video-wrap{
+  position: relative;
+  width: 640px;
+  height: 360px;
+  flex-shrink: 0;
+}
+:where(#s40, [data-leaf="s40"]) .s1-video{
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+:where(#s40, [data-leaf="s40"]) .scq-question{
+  position: absolute; top: 139px; right: 40px;
+  width: 1188px; height: auto;
+}
+:where(#s40, [data-leaf="s40"]) .scq-img{
+  position: absolute; left: 0; top: 0;
+  width: 380px; height: 380px; padding: 8px;
+}
+:where(#s40, [data-leaf="s40"]) .scq-img-inner{
+  width: 100%; height: 100%;
+  position: relative;
+  background: #f2f2f2; border: 0.5px solid rgba(174, 174, 174, 0.5);
+  border-radius: 16px; overflow: hidden;
+}
+:where(#s40, [data-leaf="s40"]) .scq-img-inner img{
+  width: 100%; height: 100%;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+}
+:where(#s40, [data-leaf="s40"]) .scq-qtext{
+  position: absolute; right: 0; top: 0;
+  width: 792px; height: auto;
+  display: flex; flex-direction: column; justify-content: flex-start; gap: 0;
+  padding-top: 16px;
+  font-family: Calibri, Carlito, Arial, sans-serif;
+  font-size: 24px; font-weight: 700; color: #303030;
+  text-align: right; direction: rtl; line-height: normal;
+}
+:where(#s40, [data-leaf="s40"]) .scq-answers{
+  position: absolute; right: 0; top: 100px;
+  /* fit-content + a 604px ceiling: the column sizes itself to its
+     WIDEST option and `align-items: stretch` gives every other capsule
+     that same width, so a screen never renders a slab wider than its
+     longest distractor needs. The cap preserves the long-sentence
+     screens, whose text still wraps at 604 exactly as before. Producer
+     instruction 2026-08-19 — see part 01 css for the full reasoning. */
+  width: fit-content; max-width: 604px;
+  display: flex; flex-direction: column; gap: 12px;
+}
+:where(#s40, [data-leaf="s40"]) .scq-opt{
+  /* auto, NOT fixed — the column decides the shared width and a fixed
+     width here would block its `stretch`. */
+  width: auto; min-height: 46px;
+  border: 2px solid var(--subject-500); border-radius: 1000px;
+  background: #fff;
+  /* Figma 521:13270: content inset 20px from the capsule edge (the 2px stroke sits inside the 20px padding), so 18 + 2 (align 2026-10-13) */
+  padding: 7px 18px;
+  display: flex; align-items: center; gap: 10px;
+  direction: rtl; cursor: pointer;
+  font-family: Calibri, Carlito, Arial, sans-serif;
+  overflow: visible;
+}
+:where(#s40, [data-leaf="s40"]) .scq-opt-text{
+  flex: 1; text-align: right;
+  font-size: 22px; font-weight: 400; color: #303030; line-height: 1.1;
+}
+:where(#s40, [data-leaf="s40"]) .scq-opt:focus-visible{ outline: 2px solid var(--subject-700); outline-offset: 2px; }
+:where(#s40, [data-leaf="s40"]) .scq-opt:disabled{ cursor: default; }
+:where(#s40, [data-leaf="s40"]) .scq-opt.correct{ background: #edf8ed; border: 1.5px solid #609e12; padding: 7.5px 18.5px; }
+:where(#s40, [data-leaf="s40"]) .scq-opt.wrong{ background: #fff0f4; border: 1.5px solid #b20010; padding: 7.5px 18.5px; }
+:where(#s40, [data-leaf="s40"]) .scq-radio{
+  width: 22px; height: 22px; flex-shrink: 0;
+  border: 2px solid var(--subject-500); border-radius: 1000px;
+  position: relative; box-sizing: border-box;
+  order: -1;
+}
+:where(#s40, [data-leaf="s40"]) .scq-opt.selected .scq-radio{ background: var(--subject-500); }
+:where(#s40, [data-leaf="s40"]) .scq-opt.correct .scq-radio{ background: #609e12; border-color: #609e12; }
+:where(#s40, [data-leaf="s40"]) .scq-opt.wrong .scq-radio{ background: #b20010; border-color: #b20010; }
+:where(#s40, [data-leaf="s40"]) .scq-opt.correct .scq-radio::after, :where(#s40, [data-leaf="s40"]) .scq-opt.wrong .scq-radio::after{
+  content: ''; position: absolute; left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+  background-repeat: no-repeat; background-position: center; background-size: contain;
+}
+:where(#s40, [data-leaf="s40"]) .scq-opt.correct .scq-radio::after{
+  width: 13px; height: 11px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 12' fill='none'%3E%3Cpath d='M4.52036 12C4.12296 12.0002 3.74183 11.8126 3.46106 11.4787L0.258452 7.67744C-0.0861507 7.26814 -0.0861507 6.60467 0.258452 6.19536C0.603165 5.78619 1.16194 5.78619 1.50666 6.19536L4.52036 9.77374L12.4933 0.306878C12.8381 -0.102293 13.3968 -0.102293 13.7415 0.306878C14.0862 0.716179 14.0862 1.37966 13.7415 1.78896L5.57966 11.4787C5.29889 11.8126 4.91776 12.0002 4.52036 12Z' fill='white'/%3E%3C/svg%3E");
+}
+:where(#s40, [data-leaf="s40"]) .scq-opt.wrong .scq-radio::after{
+  width: 11px; height: 11px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none'%3E%3Cpath d='M13.6743 0.325691C13.4657 0.117151 13.1828 0 12.8879 0C12.5929 0 12.31 0.117151 12.1014 0.325691L7 5.42709L1.8986 0.325691C1.69 0.117151 1.40711 0 1.11215 0C0.817183 0 0.534294 0.117151 0.325691 0.325691C0.117151 0.534294 0 0.817183 0 1.11215C0 1.40711 0.117151 1.69 0.325691 1.8986L5.42709 7L0.325691 12.1014C0.117151 12.31 0 12.5929 0 12.8879C0 13.1828 0.117151 13.4657 0.325691 13.6743C0.534294 13.8829 0.817183 14 1.11215 14C1.40711 14 1.69 13.8829 1.8986 13.6743L7 8.57291L12.1014 13.6743C12.31 13.8829 12.5929 14 12.8879 14C13.1828 14 13.4657 13.8829 13.6743 13.6743C13.8829 13.4657 14 13.1828 14 12.8879C14 12.5929 13.8829 12.31 13.6743 12.1014L8.57291 7L13.6743 1.8986C13.8829 1.69 14 1.40711 14 1.11215C14 0.817183 13.8829 0.534294 13.6743 0.325691Z' fill='white'/%3E%3C/svg%3E");
+}
+:where(#s40, [data-leaf="s40"]) .mcq-check{
+  width: 20px; height: 20px; flex-shrink: 0;
+  border: 2px solid var(--subject-500); border-radius: 2px;
+  position: relative; box-sizing: border-box;
+  background: transparent;
+  order: -1;
+}
+:where(#s40, [data-leaf="s40"]) .scq-opt.selected .mcq-check{ background: var(--subject-500); border-color: var(--subject-500); }
+:where(#s40, [data-leaf="s40"]) .scq-opt.correct .mcq-check{ background: #609e12; border-color: #609e12; }
+:where(#s40, [data-leaf="s40"]) .scq-opt.wrong .mcq-check{ background: #b20010; border-color: #b20010; }
+:where(#s40, [data-leaf="s40"]) .scq-opt.selected .mcq-check::after, :where(#s40, [data-leaf="s40"]) .scq-opt.correct .mcq-check::after, :where(#s40, [data-leaf="s40"]) .scq-opt.wrong .mcq-check::after{
+  content: ''; position: absolute; left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+  width: 13px; height: 9px;
+  background-repeat: no-repeat; background-position: center; background-size: contain;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12.7274 9.18767' fill='none'%3E%3Cpath d='M4.10955 9.18763C3.74828 9.18778 3.4018 9.04418 3.14655 8.78851L0.23509 5.87812C-0.0781857 5.56475 -0.0781857 5.05677 0.23509 4.74339C0.548465 4.43012 1.05645 4.43012 1.36982 4.74339L4.10955 7.48312L11.3577 0.234956C11.6711 -0.0783188 12.1791 -0.0783188 12.4925 0.234956C12.8057 0.548332 12.8057 1.05631 12.4925 1.36969L5.07255 8.78851C4.81731 9.04418 4.47083 9.18778 4.10955 9.18763Z' fill='white'/%3E%3C/svg%3E");
+}
+:where(#s40, [data-leaf="s40"]) .scq-popup{
+  position: absolute;
+  /* Figma 525:9012 Popup Feedback: x=0, flush on the bar top (y 381+258=639), 426 wide,
+     padding 24, gap 24, 0.3px #aeaeae inside stroke, radius 12, no shadow (align 2026-10-13) */
+  left: 0; bottom: 71.5px; /* Figma 638.5: bar top (align 2026-10-13) */
+  width: 426px;
+  height: auto;
+  padding: 24px;
+  border-radius: 12px;
+  border: 0.3px solid #aeaeae;
+  display: flex; flex-direction: column; gap: 24px;
+  direction: rtl; z-index: 50;
+  cursor: move;
+  touch-action: none;   /* 720-templates → Drag lifecycle rule 5: a touch drag must not be taken over for panning */
+}
+:where(#s40, [data-leaf="s40"]) .scq-popup.hidden{ display: none !important; }
+:where(#s40, [data-leaf="s40"]) .scq-popup-header{
+  display: flex; align-items: flex-start; gap: 8px;
+  direction: ltr;
+  width: 100%;
+}
+:where(#s40, [data-leaf="s40"]) .scq-popup-title{
+  flex: 1;
+  font-family: Calibri, Carlito, Arial, sans-serif;
+  font-size: 20px; font-weight: 700; color: #303030;
+  text-align: right; direction: rtl;
+  line-height: normal; margin: 0;
+  padding-top: 0; /* Figma 516:12956: title row has no top inset (align 2026-10-13) */
+}
+:where(#s40, [data-leaf="s40"]) .scq-popup-body{ direction: rtl; }
+:where(#s40, [data-leaf="s40"]) .scq-popup-body p{
+  font-family: Calibri, Carlito, Arial, sans-serif;
+  font-size: 20px; font-weight: 400; color: #303030;
+  text-align: right; direction: rtl;
+  line-height: normal; margin: 0 0 4px;
+}
+:where(#s40, [data-leaf="s40"]) .scq-popup-body p:last-child{ margin-bottom: 0; }
+:where(#s40, [data-leaf="s40"]) .scq-popup-body .frac, :where(#s40, [data-leaf="s40"]) .scq-popup-body .eq-row, :where(#s40, [data-leaf="s40"]) .scq-popup-body .s19-eq-sign, :where(#s40, [data-leaf="s40"]) .scq-popup-body .eq-table th, :where(#s40, [data-leaf="s40"]) .scq-popup-body .eq-table td{ font-size: 20px; }
+:where(#s40, [data-leaf="s40"]) .eq-table{
+  width: 322px;
+  table-layout: fixed;
+  border-collapse: collapse;
+  margin: 8px 0;
+  direction: rtl;
+  font-family: Calibri, Carlito, Arial, sans-serif; font-size: 20px;
+}
+:where(#s40, [data-leaf="s40"]) .eq-table th, :where(#s40, [data-leaf="s40"]) .eq-table td{
+  height: 38px;
+  border: 1px solid #c9ced8;
+  padding: 6px 12px;
+  text-align: center;
+  line-height: 1.2;
+}
+:where(#s40, [data-leaf="s40"]) .eq-table th{ background: #f2f2f2; color: #303030; font-weight: 600; }
+:where(#s40, [data-leaf="s40"]) .eq-table td{ background: #fff; color: #303030; font-weight: 400; }
+:where(#s40, [data-leaf="s40"]) .frac{
+  display: inline-flex; flex-direction: column; align-items: center;
+  vertical-align: middle; font-size: 20px; line-height: 1.15;
+}
+:where(#s40, [data-leaf="s40"]) .frac-num, :where(#s40, [data-leaf="s40"]) .frac-den{ display: block; padding: 0 3px; }
+:where(#s40, [data-leaf="s40"]) .frac-num{ border-bottom: 2px solid currentColor; }
+:where(#s40, [data-leaf="s40"]) .s19-eq-row{ display: inline-flex; align-items: center; gap: 6px; }
+:where(#s40, [data-leaf="s40"]) .s19-eq-sign{ font-size: 20px; }
+:where(#s40, [data-leaf="s40"]) .img-zoom-btn{
+  position: absolute; top: 10px; right: 10px; z-index: 5;
+  width: 44px; height: 44px; border-radius: 50%;
+  background: #fff; border: 2px solid var(--subject-500);
+  display: flex; align-items: center; justify-content: center;
+  padding: 0; cursor: pointer; color: var(--subject-500);
+}
+:where(#s40, [data-leaf="s40"]) .img-zoom-btn:hover{ background: var(--subject-500); color: #fff; }
+:where(#s40, [data-leaf="s40"]) .img-zoom-btn:focus-visible{ outline: 2px solid var(--subject-700); outline-offset: 2px; }
+:where(#s40, [data-leaf="s40"]) .img-zoom-btn__icon{ width: 20px; height: 20px; display: block; }
+:where(#s40, [data-leaf="s40"]) .zoom-img-inner{ display: block; width: 100%; height: 100%; }
+:where(#s40, [data-leaf="s40"]) .img-zoom-modal{
+  position: absolute; inset: 0;
+  z-index: 60;
+  display: flex; align-items: center; justify-content: center;
+}
+:where(#s40, [data-leaf="s40"]) .img-zoom-modal.hidden{ display: none !important; }
+:where(#s40, [data-leaf="s40"]) .img-zoom-backdrop{
+  position: absolute; inset: 0;
+  background: rgba(255, 255, 255, 0.8);
+}
+:where(#s40, [data-leaf="s40"]) .img-zoom-panel{
+  position: relative; z-index: 1;
+  background: #fff; border-radius: 24px;
+  box-sizing: border-box;
+  padding: 24px 72px;   /* top/bottom 24, left/right 72 (producer request 2026-10-13): the portrait zoom was barely larger than the on-screen photo; the Close control (x16-56) stays 16px clear of the media (x>=72) */
+  display: flex; align-items: center; justify-content: center;
+}
+#img-zoom-stage{
+  flex: none;
+  width: 1056px; height: 642px;               /* replaced by JS from the image ratio */
+  border-radius: 16px; overflow: hidden;
+  display: block;
+}
+#img-zoom-stage .zoom-img-inner{ display: block; width: 100%; height: 100%; }
+#img-zoom-stage img{
+  display: block; width: 100%; height: 100%; max-width: none; max-height: none;
+  margin: 0; border-radius: 0; object-fit: contain; transform: none;
+}
+:where(#s40, [data-leaf="s40"]) .img-zoom-close-btn{
+  position: absolute; top: 16px; left: 16px; /* top-left per spec, regardless of RTL */
+  width: 40px; height: 40px; border-radius: 50%; box-sizing: border-box;
+  background: #fff; border: 2px solid var(--subject-500);
+  display: flex; align-items: center; justify-content: center;
+  padding: 0; cursor: pointer; color: var(--subject-500);
+}
+:where(#s40, [data-leaf="s40"]) .img-zoom-close-btn:hover{ background: var(--subject-500); color: #fff; }
+:where(#s40, [data-leaf="s40"]) .img-zoom-close-btn:focus-visible{ outline: 2px solid var(--subject-700); outline-offset: 2px; }
+:where(#s40, [data-leaf="s40"]) .img-zoom-close-btn svg{ width: 15px; height: 15px; display: block; }
+:where(#s40, [data-leaf="s40"]) .s9-text-col{
+  position: absolute; right: 0; top: 0;
+  width: 792px;
+  display: flex; flex-direction: column; gap: 16px;
+  direction: rtl;
+}
+:where(#s40, [data-leaf="s40"]) .s9-text-col .scq-qtext{ position: static; width: auto; padding-top: 0; }
+:where(#s40, [data-leaf="s40"]) .s9-intro{
+  font-family: Calibri, Carlito, Arial, sans-serif;
+  font-size: 24px; font-weight: 400; color: #303030; /* Figma 525:8858 text/bold question: #303030 (align 2026-10-13) */
+  text-align: right; direction: rtl; line-height: 1.4;
+  margin: 0;
+}
+:where(#s40, [data-leaf="s40"]) .viq-input-frac{
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  align-self: flex-start;
+  margin-top: 8px;
+}
+:where(#s40, [data-leaf="s40"]) .viq-field{
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: 6px;
+  width: 96px; height: 52px;
+  box-sizing: border-box;
+  border: 1.5px solid rgba(174, 174, 174, 0.5); border-radius: 10px;
+  background: #fff;
+  /* Value-then-icon must hold regardless of the ambient direction of
+     whatever row/table embeds this field (S4's table is intentionally RTL) —
+     otherwise RTL flex reverses the child order and the icon renders on the
+     wrong side of the value. */
+  direction: ltr;
+}
+:where(#s40, [data-leaf="s40"]) .viq-field:focus-within{ border-color: var(--subject-500); }
+:where(#s40, [data-leaf="s40"]) .viq-field.correct{ border-color: #609e12; }
+:where(#s40, [data-leaf="s40"]) .viq-field.error{ border-color: #b20010; }
+:where(#s40, [data-leaf="s40"]) .viq-input-box{
+  /* Not flex-grow: the value and its icon must sit as one tight, centred
+     group (Figma's "Slot" — text + icon, gap 6px, centred as a unit), not
+     stretched apart with the icon shoved to the box's far edge. */
+  flex: 0 0 auto; width: 4ch; min-width: 0; height: 100%;
+  border: none; background: transparent;
+  font-family: Calibri, Carlito, Arial, sans-serif; font-weight: 700; font-size: 24px;
+  text-align: center; color: #303030;
+}
+:where(#s40, [data-leaf="s40"]) .viq-input-box::-webkit-inner-spin-button, :where(#s40, [data-leaf="s40"]) .viq-input-box::-webkit-outer-spin-button{ -webkit-appearance: none; margin: 0; }
+:where(#s40, [data-leaf="s40"]) .viq-input-box{ -moz-appearance: textfield; }
+:where(#s40, [data-leaf="s40"]) .viq-input-box:focus{ outline: none; }
+:where(#s40, [data-leaf="s40"]) .viq-input-box:disabled{ color: #303030; opacity: 1; }
+:where(#s40, [data-leaf="s40"]) .viq-input-ico{
+  flex: 0 0 16px; width: 16px; height: 16px;
+  display: flex; align-items: center; justify-content: center;
+  pointer-events: none;
+}
+:where(#s40, [data-leaf="s40"]) .viq-input-ico:empty{ display: none; }
+:where(#s40, [data-leaf="s40"]) .viq-input-ico svg{ display: block; }
+:where(#s40, [data-leaf="s40"]) .viq-input-line{ width: 72px; height: 2px; background: #222; }
+:where(#s40, [data-leaf="s40"]) .scq-hint{
+  position: absolute;
+  bottom: 15px; left: 190px; /* Figma 638.5: bar top (align 2026-10-13) */ /* Figma 227:6821: hint at x=190 (34 + 140 + 16) (align 2026-10-13) */
+  z-index: 12;
+  height: 39px; min-width: 140px;
+  padding: 0 20px;
+  background: #fff; border: 1px solid var(--subject-700); border-radius: 1000px;
+  color: var(--subject-700);
+  font-family: Calibri, Carlito, Arial, sans-serif; font-size: 20px; font-weight: 400;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  cursor: pointer; direction: rtl; white-space: nowrap;
+}
+:where(#s40, [data-leaf="s40"]) .scq-hint:hover{ font-weight: 600; }
+:where(#s40, [data-leaf="s40"]) .scq-hint:disabled{
+  border-color: #aeaeae; color: #aeaeae; cursor: default; font-weight: 400;
+}
+:where(#s40, [data-leaf="s40"]) .scq-hint:disabled .scq-hint-icon{ color: #aeaeae; }
+:where(#s40, [data-leaf="s40"]) .scq-hint-icon{ width: 26px; height: 22.288px; flex-shrink: 0; color: var(--subject-700); }
+:where(#s40, [data-leaf="s40"]) .scq-hint-overlay{
+  position: absolute; inset: 0;
+  z-index: 60;
+  background: rgba(255, 255, 255, 0.8);
+  display: flex; align-items: center; justify-content: center;
+}
+:where(#s40, [data-leaf="s40"]) .scq-hint-overlay.hidden{ display: none !important; }
+:where(#s40, [data-leaf="s40"]) .scq-hint-popup{
+  background: var(--subject-500); border-radius: 48px;
+  padding: 40px;
+  display: flex; flex-direction: column; align-items: center; gap: 24px;
+  width: 542px; max-width: 92%; /* Figma 4954:43323: 542 = 462 + 2x40 (align 2026-10-13) */
+}
+:where(#s40, [data-leaf="s40"]) .scq-hint-text{
+  width: 462px; max-width: 100%; direction: rtl;
+  display: flex; flex-direction: column; gap: 24px;
+  color: #fff;
+}
+:where(#s40, [data-leaf="s40"]) .scq-hint-icon-lg{
+  align-self: flex-start;
+  width: 40px; height: 34.29px; display: block; flex-shrink: 0;
+  color: #fff;
+}
+:where(#s40, [data-leaf="s40"]) .scq-hint-body{
+  width: 100%; text-align: right;
+  font-family: Calibri, Carlito, Arial, sans-serif; font-weight: 400; font-size: 24px;
+  color: #fff; line-height: normal;
+}
+:where(#s40, [data-leaf="s40"]) .scq-hint-body p{ margin: 0 0 12px; }
+:where(#s40, [data-leaf="s40"]) .scq-hint-body p:last-child{ margin-bottom: 0; }
+:where(#s40, [data-leaf="s40"]) .scq-hint-close{
+  /* Figma 4954:43323;2984:26242: 196x50, padding 16/40, label 24px (align 2026-10-13) */
+  width: 196px; height: 50px; padding: 0 40px;
+  display: flex; align-items: center; justify-content: center;
+  border: none; border-radius: 1000px; background: #fff;
+  color: #303030;
+  font-family: Calibri, Carlito, Arial, sans-serif; font-size: 22px; font-weight: 400;
+  cursor: pointer; white-space: nowrap;
+}
+:where(#s40, [data-leaf="s40"]) .scq-hint-close:hover{ font-weight: 700; }
+:where(#s40, [data-leaf="s40"]) .scq-hint-close .nav-label::before{ font-weight: 700; }
+:where(#s40, [data-leaf="s40"]) .scq-popup-actions{
+  display: flex;
+  justify-content: flex-start;   /* RTL popup → anchors to the right edge */
+  align-items: center;
+  margin-top: 20px;
+}
+:where(#s40, [data-leaf="s40"]) .scq-popup-actions:empty{ margin-top: 0; }
+:where(#s40, [data-leaf="s40"]) .popup-action{
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 39px;                  /* Figma exact; pinned, not derived */
+  padding: 7.5px 20px;
+  line-height: 22px;
+  flex: 0 0 auto; width: auto;
+  border: 1px solid #484848; border-radius: 1000px; background: #fff;
+  color: #303030;
+  font-family: Calibri, Carlito, Arial, sans-serif; font-size: 20px; font-weight: 400;
+  direction: rtl; white-space: nowrap;
+  cursor: pointer;               /* overrides .scq-popup's cursor: move */
+}
+:where(#s40, [data-leaf="s40"]) .popup-action:hover{ font-weight: 600; }
+:where(#s40, [data-leaf="s40"]) .s26-input-row{
+  display: flex; flex-direction: row; align-items: center; gap: 12px;
+  direction: rtl; margin-top: 8px;
+}
+:where(#s40, [data-leaf="s40"]) .s26-input-label{
+  font-family: Calibri, Carlito, Arial, sans-serif; font-size: 22px; font-weight: 400; color: #222;
+}
+:where(#s40, [data-leaf="s40"]) .s1-subtitle--regular{ font-weight: 400; }
+:where(#s40, [data-leaf="s40"]) .s1-table{ width: 380px; margin: 8px 0; }
+:where(#s40, [data-leaf="s40"]) .s1-table th, :where(#s40, [data-leaf="s40"]) .s1-table td{ width: 50%; }
+:where(#s40, [data-leaf="s40"]) .dq-dropdown-wrap{ position: relative; display: inline-flex; }
+:where(#s40, [data-leaf="s40"]) .dq-btn{
+  display: flex; flex-direction: row; align-items: center;
+  direction: ltr; /* chevron left, text right */
+  gap: 10px;
+  width: 150px; height: 40px;
+  padding: 0 12px;
+  background: #fff;
+  border: 1px solid rgba(174, 174, 174, 0.5);
+  border-radius: 10px;
+  cursor: pointer;
+  overflow: hidden;
+}
+:where(#s40, [data-leaf="s40"]) .dq-btn:disabled{ cursor: default; }
+:where(#s40, [data-leaf="s40"]) .dq-btn[aria-expanded="true"]{
+  border: 1.5px solid var(--subject-500);
+  position: relative; z-index: 31;
+}
+:where(#s40, [data-leaf="s40"]) .dq-chevron{ flex-shrink: 0; width: 16px; height: 8px; display: block; }
+:where(#s40, [data-leaf="s40"]) .dq-selected{
+  flex: 1; min-width: 0;
+  font-family: Calibri, Carlito, Arial, sans-serif;
+  font-size: 18px; font-weight: 400; color: #303030;
+  text-align: right; direction: rtl;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  line-height: normal;
+}
+:where(#s40, [data-leaf="s40"]) .dq-btn[data-empty="true"] .dq-selected{ opacity: 0.5; }
+:where(#s40, [data-leaf="s40"]) .dq-btn.dq-correct{ border: 1.5px solid #609e12; background: #edf8ed; }
+:where(#s40, [data-leaf="s40"]) .dq-btn.dq-wrong{ border: 1.5px solid rgba(220, 53, 69, 0.6); background: #fff5f5; }
+:where(#s40, [data-leaf="s40"]) .dq-check-ico, :where(#s40, [data-leaf="s40"]) .dq-wrong-ico{ flex-shrink: 0; width: 13px; height: 11px; display: block; }
+:where(#s40, [data-leaf="s40"]) .dq-list{
+  position: absolute;
+  top: calc(100% - 8px); left: 0;
+  width: 150px;
+  background: #fff;
+  border: 1px solid rgba(174, 174, 174, 0.5);
+  border-radius: 8px;
+  padding: 16px 8px 8px;
+  list-style: none; margin: 0;
+  z-index: 30;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.10);
+  direction: rtl;
+}
+:where(#s40, [data-leaf="s40"]) #dq-list-3, :where(#s40, [data-leaf="s40"]) #dq-list-4{
+  top: auto; bottom: calc(100% - 8px);
+  padding: 8px 8px 16px;
+}
+:where(#s40, [data-leaf="s40"]) .dq-list.hidden{ display: none; }
+:where(#s40, [data-leaf="s40"]) .dq-option{
+  padding: 8px 12px; border-radius: 8px;
+  font-family: Calibri, Carlito, Arial, sans-serif;
+  font-size: 18px; font-weight: 400; color: #303030;
+  text-align: center; cursor: pointer; white-space: nowrap;
+}
+:where(#s40, [data-leaf="s40"]) .dq-option:hover{ background: var(--subject-300); }
+:where(#s40, [data-leaf="s40"]) .dq-option + .dq-option{ position: relative; margin-top: 12px; }
+:where(#s40, [data-leaf="s40"]) .dq-option + .dq-option::before{
+  content: ''; position: absolute;
+  top: -6px; left: 8px; right: 8px; height: 1px;
+  background: #d9d9d9; border-radius: 999px;
+}
+:where(#s40, [data-leaf="s40"]) .s2-ref-table{ width: 380px; margin: 4px 0; align-self: flex-start; }
+:where(#s40, [data-leaf="s40"]) .s2-ref-table th, :where(#s40, [data-leaf="s40"]) .s2-ref-table td{ width: 50%; }
+:where(#s40, [data-leaf="s40"]) .s4-table{ width: 520px; margin: 8px 0; }
+:where(#s40, [data-leaf="s40"]) .s4-table th:nth-child(1), :where(#s40, [data-leaf="s40"]) .s4-table td:nth-child(1){ width: 45%; }
+:where(#s40, [data-leaf="s40"]) .s4-table th:nth-child(2), :where(#s40, [data-leaf="s40"]) .s4-table td:nth-child(2){ width: 20%; }
+:where(#s40, [data-leaf="s40"]) .s4-table th:nth-child(3), :where(#s40, [data-leaf="s40"]) .s4-table td:nth-child(3){ width: 35%; }
+:where(#s40, [data-leaf="s40"]) .s4-table th, :where(#s40, [data-leaf="s40"]) .s4-table td{ height: auto; min-height: 48px; padding: 8px; }
+:where(#s40, [data-leaf="s40"]) .viq-field.s4-table-input{ width: 84px; height: 40px; }
+#s40{ background: #fff; }
+:where(#s40, [data-leaf="s40"]) .q-intro-wide{ position: absolute; top: 0; right: 0; width: 1188px; }
+#s40 .scq-img{ position: absolute; left: 0; top: 142px; width: 480px; height: auto; aspect-ratio: 697 / 389; padding: 0; }
+#s40 .zoom-img-inner img{
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: center;
+  display: block; border-radius: 16px;
+  box-shadow: 0 0 0 0.5px rgba(174, 174, 174, 0.5);
+}
+#s40 .s9-text-col{ position: absolute; right: 0; top: 171px; width: 760px; }
+#s40 .scq-answers{ position: static; top: auto; align-self: flex-start; max-width: 760px; }
+#s40 .scq-question{ top: 80px; }
+#s40 .scq-opt{ min-height: 46px; }
+#s40 .q-intro-wide{ width: 660px; }
+#s40 .scq-img{ top: 0; left: 76px; width: 320px; aspect-ratio: 1 / 1; }
+#s40 .zoom-img-inner img{ object-position: 50% 50%; }
+#s40 .scq-opt-text strong, #s40 .q-intro-wide strong{ white-space: nowrap; }
+:where(#s40, [data-leaf="s40"]) .tf-rows{ display: flex; flex-direction: column; gap: 20px; width: 100%; }
+:where(#s40, [data-leaf="s40"]) .tf-row{
+  display: flex; flex-direction: row; align-items: center;
+  gap: 40px; direction: rtl;
+}
+:where(#s40, [data-leaf="s40"]) .tf-text{
+  flex: 1 0 0; min-width: 0;
+  font-family: Calibri, Carlito, Arial, sans-serif; font-size: 24px; font-weight: 400; color: #303030;
+  text-align: right; line-height: normal;
+  /* Hanging indent: line 1 sits flush with the tf-num label (pulled
+     back out via the negative text-indent); any wrapped/broken line
+     after it inherits the padding-right without the offset, landing
+     flush under where the SENTENCE text itself starts, not under the
+     "N." label. Producer request, 2026-08-12 (row 5's own manual
+     `<br>`) — width matches this project's measured "N. " label. */
+  padding-right: 24px;
+  text-indent: -24px;
+}
+:where(#s40, [data-leaf="s40"]) .tf-num{ color: var(--subject-500); font-weight: 700; }
+:where(#s40, [data-leaf="s40"]) .tf-toggle{ display: flex; flex-direction: row; gap: 12px; flex-shrink: 0; align-items: center; }
+:where(#s40, [data-leaf="s40"]) .tf-opt{ width: 150px; min-height: 34px; padding: 4px 16px; gap: 8px; }
+:where(#s40, [data-leaf="s40"]) .tf-opt .scq-opt-text{ white-space: nowrap; }
+:where(#s40, [data-leaf="s40"]) .progress-question{
+  position: absolute; top: 16px; left: 50%; transform: translateX(-50%);
+  display: flex; align-items: flex-start; justify-content: center;
+  gap: 4px; direction: rtl; z-index: 20;
+}
+:where(#s40, [data-leaf="s40"]) .progress-question__item{
+  display: flex; flex-direction: column; align-items: center;
+  gap: 8px; width: 43px; flex: 0 0 auto;
+}
+:where(#s40, [data-leaf="s40"]) .progress-question__connector{
+  display: flex; align-items: center; justify-content: center;
+  padding-top: 11.5px; width: 64px; flex: 0 0 auto;
+}
+:where(#s40, [data-leaf="s40"]) .progress-question__connector-line{
+  width: 100%; height: 1.5px; border-radius: 2px;
+  background: #ececec;
+}
+:where(#s40, [data-leaf="s40"]) .progress-question__connector--visited .progress-question__connector-line{
+  background: rgba(0, 0, 0, 0.6);
+}
+:where(#s40, [data-leaf="s40"]) .progress-question__icon{
+  position: relative;
+  width: 24px; height: 24px; flex: 0 0 24px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 1.5px #ececec;
+}
+:where(#s40, [data-leaf="s40"]) .progress-question__icon::after{
+  content: ''; position: absolute; inset: 0; margin: auto;
+  width: 7.2px; height: 7.2px; border-radius: 50%;
+  background: #d9d9d9; box-shadow: 0 0 0 1px #ececec;
+}
+:where(#s40, [data-leaf="s40"]) .progress-question__icon-check, :where(#s40, [data-leaf="s40"]) .progress-question__icon-x{
+  display: none;
+  position: absolute; inset: 0; margin: auto;
+  color: #fff;
+}
+:where(#s40, [data-leaf="s40"]) .progress-question__icon-check{ width: 12.7px; height: 9.2px; }
+:where(#s40, [data-leaf="s40"]) .progress-question__icon-x{ width: 10px; height: 10px; }
+:where(#s40, [data-leaf="s40"]) .progress-question__icon--current{
+  background: var(--subject-300); box-shadow: none;
+}
+:where(#s40, [data-leaf="s40"]) .progress-question__icon--current::before{
+  content: ''; position: absolute; inset: 0; margin: auto;
+  width: 19.2px; height: 19.2px; border-radius: 50%;
+  background: #fff; box-shadow: 0 0 0 2px var(--subject-500);
+}
+:where(#s40, [data-leaf="s40"]) .progress-question__icon--current::after{
+  background: var(--subject-500); box-shadow: none;
+  z-index: 1;
+}
+:where(#s40, [data-leaf="s40"]) .progress-question__icon--correct, :where(#s40, [data-leaf="s40"]) .progress-question__icon--incorrect{
+  background: var(--subject-500); box-shadow: none;
+}
+:where(#s40, [data-leaf="s40"]) .progress-question__icon--correct::after, :where(#s40, [data-leaf="s40"]) .progress-question__icon--incorrect::after{ content: none; }
+:where(#s40, [data-leaf="s40"]) .progress-question__icon--correct .progress-question__icon-check{ display: block; }
+:where(#s40, [data-leaf="s40"]) .progress-question__icon--incorrect .progress-question__icon-x{ display: block; }
+:where(#s40, [data-leaf="s40"]) .progress-question__label{
+  font-family: Calibri, Carlito, Arial, sans-serif;
+  font-size: 15px; font-weight: 400; color: #ececec;
+  text-align: right; white-space: nowrap; line-height: normal;
+}
+:where(#s40, [data-leaf="s40"]) .progress-question__label--visited{ color: #222; text-align: center; }
+#s40 .s9-intro, #s40 .s9-intro *, #s40 .scq-qtext{ font-size: 22px; }
+:where(#s40, [data-leaf="s40"]) .scq-popup.is-retry{ gap: 16px; }
+:where(#s40, [data-leaf="s40"]) .scq-popup.is-retry .scq-popup-title, :where(#s40, [data-leaf="s40"]) .scq-popup.is-retry .scq-popup-body p{ text-box: trim-both cap alphabetic; padding-top: 0; }
+:where(#s40, [data-leaf="s40"]) .scq-hint-body p.bullet, :where(#s40, [data-leaf="s40"]) .scq-popup-body p.bullet{ position: relative; padding-inline-start: 22px; }
+:where(#s40, [data-leaf="s40"]) .scq-hint-body p.bullet::before, :where(#s40, [data-leaf="s40"]) .scq-popup-body p.bullet::before{ content: "•"; position: absolute; inset-inline-start: 4px; }
+:where(#s40, [data-leaf="s40"]) .scq-popup:has(.popup-action) .scq-popup-body p:last-child{ text-box-trim: trim-end; text-box-edge: cap alphabetic; }
+/* s40/css/local.css */
+#s40 .scq-question{ top: 80px; }
+#s40 .s9-text-col{ position: absolute; right: 0; top: 0; width: 760px; }
+/* s40/css/motion.css */
+
+:where(#s40, [data-leaf="s40"]).screen.m-animate [data-reveal], :where(#s40, [data-leaf="s40"]) .screen.m-animate [data-reveal]{
+  animation: m-float-in var(--m-reveal-duration) var(--m-ease) both;
+}
+:where(#s40, [data-leaf="s40"]).screen.m-animate [data-reveal="2"], :where(#s40, [data-leaf="s40"]) .screen.m-animate [data-reveal="2"]{ animation-delay: var(--m-reveal-stagger); }
+:where(#s40, [data-leaf="s40"]).screen.m-animate [data-reveal="3"], :where(#s40, [data-leaf="s40"]) .screen.m-animate [data-reveal="3"]{ animation-delay: calc(var(--m-reveal-stagger) * 2); }
+:where(#s40, [data-leaf="s40"]).screen.m-animate [data-reveal="4"], :where(#s40, [data-leaf="s40"]) .screen.m-animate [data-reveal="4"]{ animation-delay: calc(var(--m-reveal-stagger) * 3); }
+:where(#s40, [data-leaf="s40"]).screen.m-animate.m-hold [data-reveal], :where(#s40, [data-leaf="s40"]) .screen.m-animate.m-hold [data-reveal]{
+  animation-play-state: paused;
+}
+:where(#s40, [data-leaf="s40"]).screen.m-animate [data-reveal][data-reveal-fade], :where(#s40, [data-leaf="s40"]) .screen.m-animate [data-reveal][data-reveal-fade]{
+  animation-name: m-fade-in;
+}
+:where(#s40, [data-leaf="s40"]) .m-popup:not(.hidden){
+  animation: m-fade-in var(--m-popup-duration) var(--m-ease) both;
+}
+@media (prefers-reduced-motion: reduce){
+:where(#s40, [data-leaf="s40"]).screen.m-animate [data-reveal], :where(#s40, [data-leaf="s40"]) .screen.m-animate [data-reveal], :where(#s40, [data-leaf="s40"]) .m-popup:not(.hidden){
+    animation: none !important;
+  }
+}
+/* ===== merge layer ===== */
+#app[data-active="s38"] > .leaf-extra[data-leaf="s38"] { display: contents; }
+#app[data-active="s40"] > .leaf-extra[data-leaf="s40"] { display: contents; }
+.leaf-extra { display: none; }
+.leaf-layer { display: none; }
+body[data-active-leaf="s38"] .leaf-layer[data-leaf="s38"] { display: contents; }
+body[data-active-leaf="s40"] .leaf-layer[data-leaf="s40"] { display: contents; }
+
+/* a leaf whose css is conditional on a <body> attribute (data-ws-q) loses its own .screen{display:none} while another leaf is active */
+#app > .screen:not(.active) { display: none !important; }
+
+/* ===== Arabic build (RTL text is longer than the Hebrew the layout was drawn for) ===== */
+/* hint button sits right of the wider check button (check 34-255px) */
+.scq-hint, body[data-ws-q] .scq-hint, body[data-ws-q] #s6mc-hint, body[data-ws-q] #s14v-hint{left:271px}
+/* report-flag hover label: one line under the icon */
+.flag-btn-label{width:auto;white-space:nowrap}

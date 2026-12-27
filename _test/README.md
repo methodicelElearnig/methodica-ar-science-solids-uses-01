@@ -90,3 +90,5 @@ Console helpers in a page opened with the stand-in: `__stmts()`, `__state()`, `_
 `node _test/kata-probe.mjs <steps.txt> [out.json]` plays one round on live Kata through a fresh launch link (a copy of
 the siblings' probe). The round files are written by `kata-rounds/<date>/make-rounds.js`, beside the repo; the learner
 is this folder's own driver (`lib.js` DRIVER) plus a walk over `PART_SCREENS`.
+
+Live Kata rounds: `_test/kata-rounds/` (how to run: top of `make-rounds.js`). Last run: `docs-and-tools/LIVE-VERIFICATION-2026-12-27.md`.

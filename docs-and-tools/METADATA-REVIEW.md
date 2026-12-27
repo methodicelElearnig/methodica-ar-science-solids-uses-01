@@ -23,4 +23,4 @@ Corrections, exact texts in `bot-fixes.py`. **State: waiting for the user's appr
 | 06-001 screen 6 | researchers looking at test vessels | a machine filling jars with cocoa |
 | 07-001 part 3 | hint after the first wrong answer | hint open from the start |
 
-Not checked: what 01-006 says about the table inside the YouTube clip of s15.
+The table inside the YouTube clip of s15 was checked on 27.12.2026: it equals what 01-006 says.

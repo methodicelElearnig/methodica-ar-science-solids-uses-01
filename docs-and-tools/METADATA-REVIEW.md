@@ -6,6 +6,7 @@ All Arabic answers were found on their screens; option and pair order equals the
 ## Changes made
 1. Ids and file names: the Arabic identity.
 2. `correctXapiResponsesPattern` and `xapiInteractionComponents`: added by Kata's rule (it rebuilds 39 of 39 Hebrew patterns byte for byte).
+3. 28.12.2026, colleague note (components 06 and 07 had the same title and the same `order` 6): `-06` title `السؤال الأكبر` -> `سؤال التحدّي` (the unit's term for שאלת שיא), `-07` title -> `سؤال التحدّي 2` and `order` 6 -> 7. The Hebrew metadata still has both at 6. `?v=` 2026122701 -> 2026122702 (`pass-config.json`, 7 pages, 7 `part.js`). Page `<title>` of 06 and 07 still reads `السؤال الأكبر` (generated text, not changed).
 
 ## informationToBot against the screens
 Checked on 27.12.2026 in Chrome: attempts, hint timing, pictures and buttons of every question. The same claims stand in the Hebrew unit.

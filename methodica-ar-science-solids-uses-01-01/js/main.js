@@ -2357,7 +2357,7 @@ function showPopup(type, keepPos) {
   if (type === 'wrong') {
     act.hidden = false;
     act.innerHTML = '<button type="button" class="popup-action" id="lab-toggle"></button>';
-    const t = $('lab-toggle');
+    const t = act.querySelector('#lab-toggle');
     t.textContent = view === 'solution' ? TOGGLE_TO_ANSWER : TOGGLE_TO_SOLUTION;
     t.onclick = () => {
       view = view === 'solution' ? 'answer' : 'solution'; markRows(view);
@@ -2970,7 +2970,7 @@ function showPopup(type, keepPos) {
   if (type === 'wrong') {
     act.hidden = false;
     act.innerHTML = '<button type="button" class="popup-action" id="lab-toggle"></button>';
-    const t = $('lab-toggle');
+    const t = act.querySelector('#lab-toggle');
     t.textContent = view === 'solution' ? TOGGLE_TO_ANSWER : TOGGLE_TO_SOLUTION;
     t.onclick = () => {
       view = view === 'solution' ? 'answer' : 'solution'; markRows(view);

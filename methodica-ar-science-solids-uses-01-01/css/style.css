@@ -14544,3 +14544,4 @@ body[data-active-leaf="s18"] .leaf-layer[data-leaf="s18"] { display: contents; }
 #app > .screen:not(.active) { display: none !important; }
 .scq-hint, body[data-ws-q] .scq-hint, body[data-ws-q] #s6mc-hint, body[data-ws-q] #s14v-hint{left:271px}
 .flag-btn-label{width:auto;white-space:nowrap}
+#s18.screen .dq-blank-line--two .dq-btn{ width: 168px !important; padding: 0 10px; gap: 8px; }

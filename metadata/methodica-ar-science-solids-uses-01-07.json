@@ -40,7 +40,30 @@
           ],
           "correctAnswers": [
             "ثبات الشكل"
-          ]
+          ],
+          "correctXapiResponsesPattern": [
+            "ثبات الشكل"
+          ],
+          "xapiInteractionComponents": {
+            "choices": [
+              {
+                "id": "ثبات الشكل",
+                "description": "ثبات الشكل"
+              },
+              {
+                "id": "قياس الكثافة",
+                "description": "قياس الكثافة"
+              },
+              {
+                "id": "إمالة الطبق",
+                "description": "إمالة الطبق"
+              },
+              {
+                "id": "التكبير",
+                "description": "التكبير"
+              }
+            ]
+          }
         },
         {
           "questionId": "https://lomdot.education.gov.il/metodica/720/ar/science/solids-uses/01/methodica-ar-science-solids-uses-01-07/methodica-ar-science-solids-uses-01-07-001/q2",
@@ -54,7 +77,30 @@
           ],
           "correctAnswers": [
             "لأنّ شبكة الألياف الصلبة تحافظ على بنية الجيلي وتحتجز السائل داخلها"
-          ]
+          ],
+          "correctXapiResponsesPattern": [
+            "لأنّ شبكة الألياف الصلبة تحافظ على بنية الجيلي وتحتجز السائل داخلها"
+          ],
+          "xapiInteractionComponents": {
+            "choices": [
+              {
+                "id": "لأنّ كثافته قريبة من كثافة الماء",
+                "description": "لأنّ كثافته قريبة من كثافة الماء"
+              },
+              {
+                "id": "لأنّ شبكة الألياف الصلبة تحافظ على بنية الجيلي وتحتجز السائل داخلها",
+                "description": "لأنّ شبكة الألياف الصلبة تحافظ على بنية الجيلي وتحتجز السائل داخلها"
+              },
+              {
+                "id": "لأنّ الماء داخل الجيلي يحافظ على شكله حتى دون شبكة الألياف",
+                "description": "لأنّ الماء داخل الجيلي يحافظ على شكله حتى دون شبكة الألياف"
+              },
+              {
+                "id": "لأنّ الجاذبية تشدّ الجيلي إلى الطبق وتحافظ على شكله",
+                "description": "لأنّ الجاذبية تشدّ الجيلي إلى الطبق وتحافظ على شكله"
+              }
+            ]
+          }
         },
         {
           "questionId": "https://lomdot.education.gov.il/metodica/720/ar/science/solids-uses/01/methodica-ar-science-solids-uses-01-07/methodica-ar-science-solids-uses-01-07-001/q3",
@@ -68,7 +114,30 @@
           ],
           "correctAnswers": [
             "تكرار الفحص 3 مرّات في درجة حرارة الغرفة"
-          ]
+          ],
+          "correctXapiResponsesPattern": [
+            "تكرار الفحص 3 مرّات في درجة حرارة الغرفة"
+          ],
+          "xapiInteractionComponents": {
+            "choices": [
+              {
+                "id": "الاعتماد عليها كما هي",
+                "description": "الاعتماد عليها كما هي"
+              },
+              {
+                "id": "إبطال البحث بأكمله",
+                "description": "إبطال البحث بأكمله"
+              },
+              {
+                "id": "تكرار الفحص 3 مرّات في درجة حرارة الغرفة",
+                "description": "تكرار الفحص 3 مرّات في درجة حرارة الغرفة"
+              },
+              {
+                "id": "استبدال الجل بمنتج آخر وإعادة جميع الفحوصات",
+                "description": "استبدال الجل بمنتج آخر وإعادة جميع الفحوصات"
+              }
+            ]
+          }
         }
       ]
     }

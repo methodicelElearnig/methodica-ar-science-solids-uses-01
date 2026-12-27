@@ -38,7 +38,11 @@
           ],
           "correctAnswers": [
             "true"
-          ]
+          ],
+          "correctXapiResponsesPattern": [
+            "true"
+          ],
+          "xapiInteractionComponents": null
         },
         {
           "questionId": "https://lomdot.education.gov.il/metodica/720/ar/science/solids-uses/01/methodica-ar-science-solids-uses-01-02/methodica-ar-science-solids-uses-01-02-001/q2",
@@ -50,7 +54,11 @@
           ],
           "correctAnswers": [
             "false"
-          ]
+          ],
+          "correctXapiResponsesPattern": [
+            "false"
+          ],
+          "xapiInteractionComponents": null
         },
         {
           "questionId": "https://lomdot.education.gov.il/metodica/720/ar/science/solids-uses/01/methodica-ar-science-solids-uses-01-02/methodica-ar-science-solids-uses-01-02-001/q3",
@@ -62,7 +70,11 @@
           ],
           "correctAnswers": [
             "true"
-          ]
+          ],
+          "correctXapiResponsesPattern": [
+            "true"
+          ],
+          "xapiInteractionComponents": null
         },
         {
           "questionId": "https://lomdot.education.gov.il/metodica/720/ar/science/solids-uses/01/methodica-ar-science-solids-uses-01-02/methodica-ar-science-solids-uses-01-02-001/q4",
@@ -74,7 +86,11 @@
           ],
           "correctAnswers": [
             "false"
-          ]
+          ],
+          "correctXapiResponsesPattern": [
+            "false"
+          ],
+          "xapiInteractionComponents": null
         }
       ]
     },
@@ -95,7 +111,22 @@
           ],
           "correctAnswers": [
             "لا، المسحوق الناعم مادّة صلبة أيضًا"
-          ]
+          ],
+          "correctXapiResponsesPattern": [
+            "لا، المسحوق الناعم مادّة صلبة أيضًا"
+          ],
+          "xapiInteractionComponents": {
+            "choices": [
+              {
+                "id": "نعم، المسحوق الناعم سائل",
+                "description": "نعم، المسحوق الناعم سائل"
+              },
+              {
+                "id": "لا، المسحوق الناعم مادّة صلبة أيضًا",
+                "description": "لا، المسحوق الناعم مادّة صلبة أيضًا"
+              }
+            ]
+          }
         }
       ]
     },
@@ -118,7 +149,30 @@
           ],
           "correctAnswers": [
             "كيف يؤثّر تشغيل القوّة على شكل حبيبة من مسحوق الطحين؟"
-          ]
+          ],
+          "correctXapiResponsesPattern": [
+            "كيف يؤثّر تشغيل القوّة على شكل حبيبة من مسحوق الطحين؟"
+          ],
+          "xapiInteractionComponents": {
+            "choices": [
+              {
+                "id": "ما هو التفسير العلمي لسلوك تدفُّق مسحوق الطحين؟",
+                "description": "ما هو التفسير العلمي لسلوك تدفُّق مسحوق الطحين؟"
+              },
+              {
+                "id": "هل المواد المسحوقة تصنَّف كمواد صلبة؟",
+                "description": "هل المواد المسحوقة تصنَّف كمواد صلبة؟"
+              },
+              {
+                "id": "كيف يؤثّر تشغيل القوّة على شكل حبيبة من مسحوق الطحين؟",
+                "description": "كيف يؤثّر تشغيل القوّة على شكل حبيبة من مسحوق الطحين؟"
+              },
+              {
+                "id": "مِمَّ يتكوّن مسحوق الطحين؟",
+                "description": "مِمَّ يتكوّن مسحوق الطحين؟"
+              }
+            ]
+          }
         }
       ]
     },
@@ -141,7 +195,30 @@
           ],
           "correctAnswers": [
             "ياسمين، لأنّ القياس دليل علمي أقوى من الانطباع البصري"
-          ]
+          ],
+          "correctXapiResponsesPattern": [
+            "ياسمين، لأنّ القياس دليل علمي أقوى من الانطباع البصري"
+          ],
+          "xapiInteractionComponents": {
+            "choices": [
+              {
+                "id": "ميرا، لأنّ الانطباع البصري دليل علمي أقوى من القياس",
+                "description": "ميرا، لأنّ الانطباع البصري دليل علمي أقوى من القياس"
+              },
+              {
+                "id": "ياسمين، لأنّ القياس دليل علمي أقوى من الانطباع البصري",
+                "description": "ياسمين، لأنّ القياس دليل علمي أقوى من الانطباع البصري"
+              },
+              {
+                "id": "كلتاهما، لأنّ الانطباع البصري والقياس دليلان علميّان لهما نفس القوّة",
+                "description": "كلتاهما، لأنّ الانطباع البصري والقياس دليلان علميّان لهما نفس القوّة"
+              },
+              {
+                "id": "ولا لأيٍّ منهما، لأنّ الانطباع البصري والقياس ليسا دليلين علميّين قويّين",
+                "description": "ولا لأيٍّ منهما، لأنّ الانطباع البصري والقياس ليسا دليلين علميّين قويّين"
+              }
+            ]
+          }
         }
       ]
     },
@@ -162,7 +239,22 @@
           ],
           "correctAnswers": [
             "العجين صلب، لأنّ شكله يتغيّر فقط عند التأثير عليه بقوّة"
-          ]
+          ],
+          "correctXapiResponsesPattern": [
+            "العجين صلب، لأنّ شكله يتغيّر فقط عند التأثير عليه بقوّة"
+          ],
+          "xapiInteractionComponents": {
+            "choices": [
+              {
+                "id": "العجين سائل، لأنّ شكله يتغيّر أثناء العجن",
+                "description": "العجين سائل، لأنّ شكله يتغيّر أثناء العجن"
+              },
+              {
+                "id": "العجين صلب، لأنّ شكله يتغيّر فقط عند التأثير عليه بقوّة",
+                "description": "العجين صلب، لأنّ شكله يتغيّر فقط عند التأثير عليه بقوّة"
+              }
+            ]
+          }
         }
       ]
     }

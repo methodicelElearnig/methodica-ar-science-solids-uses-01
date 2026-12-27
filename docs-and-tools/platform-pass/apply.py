@@ -151,6 +151,24 @@ def t_arabic_slug(part, t, plan):
     return t
 
 
+def t_arabic_screen_fixes(part, t, plan):
+    """Arabic twin only, component 01. Two defects seen in the screen walk of 27.12.2026:
+    s9  - both lab screens build a button with the id lab-toggle and look it up by id. When s8 was also answered
+          wrong, s9 finds the button of s8, so its own button stays empty and dead (the Hebrew unit has it too).
+          The button is now looked up inside the popup that was just built.
+    s18 - the two menus are wider than in Hebrew and the second one covered the picture."""
+    if not part.endswith('01'):
+        return t
+    old, new = "const t = $('lab-toggle');", "const t = act.querySelector('#lab-toggle');"
+    if t['js/main.js'].count(old) != 2:
+        raise PassError(f'{part}: expected the lab-toggle lookup twice')
+    t['js/main.js'] = t['js/main.js'].replace(old, new)
+    if t['index.html'].count('dq-blank-line--two') != 1:
+        raise PassError(f'{part}: the two-menu line of s18 is gone')
+    t['css/style.css'] = t['css/style.css'].rstrip('\n') + ('\n#s18.screen .dq-blank-line--two .dq-btn{ width: 168px !important; padding: 0 10px; gap: 8px; }\n')
+    return t
+
+
 def t_build_stamp(part, t, plan):
     """The converter stamps each page with a hash of its own output files AS WRITTEN, and it writes
     with the platform's line endings: the same source gives one stamp on macOS and another on Windows.
@@ -624,7 +642,7 @@ def t_platform(part, t, plan):
     return t
 
 
-TRANSFORMS = [t_text_fixes, t_arabic_css_version, t_arabic_slug, t_build_stamp, t_title, t_drop_unreferenced, t_dead_urls, t_fonts, t_hoist, t_shared_js, t_version, t_lazy, t_youtube, t_css_comments,
+TRANSFORMS = [t_text_fixes, t_arabic_css_version, t_arabic_slug, t_arabic_screen_fixes, t_build_stamp, t_title, t_drop_unreferenced, t_dead_urls, t_fonts, t_hoist, t_shared_js, t_version, t_lazy, t_youtube, t_css_comments,
               t_reflect, t_platform]
 
 

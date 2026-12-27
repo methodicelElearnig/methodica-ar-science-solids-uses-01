@@ -1,0 +1,248 @@
+{
+ "_about": "Largest box each image or clip is DRAWN in, in 1280-wide design px (the #app canvas), measured 2026-12-12 in Chrome: getBoundingClientRect / canvas scale of every <img>, <video>, poster and CSS background, after goTo() on each of the 52 screens of the seven pages (entry state of the screen). reencode-media.py resizes to factor x the box (default 2; cover rule: the larger of the two ratios), never upscales, and skips a shrink under 10 %. factor 4 = entry state is not the largest state: objects the learner drags or that are shown enlarged on the lab screens of component 01, and the four test clips of component 07 (s58 reveals them larger than the s59 option tiles). audio: true = the clip plays with its sound (s10, controls shown); every other clip is muted in the markup. Absent here = never visible at screen entry: natural size kept, only re-encoded. No image can be zoomed: the pages carry the zoom dialog but no [data-zoom-src] opener.",
+ "boxes": {
+  "01/assets/img/bowl.png": {
+   "w": 172,
+   "h": 172,
+   "factor": 4
+  },
+  "01/assets/img/cylinder.png": {
+   "w": 239,
+   "h": 159,
+   "factor": 4
+  },
+  "01/assets/img/flow.jpg": {
+   "w": 64,
+   "h": 64
+  },
+  "01/assets/img/marble.png": {
+   "w": 100,
+   "h": 100,
+   "factor": 4
+  },
+  "01/assets/img/measuring-vessels.png": {
+   "w": 823,
+   "h": 548
+  },
+  "01/assets/img/microscopic-cylinder.png": {
+   "w": 529,
+   "h": 484,
+   "factor": 4
+  },
+  "01/assets/img/petri-dish.png": {
+   "w": 195,
+   "h": 130,
+   "factor": 4
+  },
+  "01/assets/img/plasticine-transparent.png": {
+   "w": 110,
+   "h": 116,
+   "factor": 4
+  },
+  "01/assets/img/plate.png": {
+   "w": 203,
+   "h": 101,
+   "factor": 4
+  },
+  "01/assets/img/question.jpg": {
+   "w": 540,
+   "h": 360
+  },
+  "01/assets/img/sand-grain.png": {
+   "w": 63,
+   "h": 58,
+   "factor": 4
+  },
+  "01/assets/img/sand-pile.png": {
+   "w": 105,
+   "h": 105,
+   "factor": 4
+  },
+  "01/assets/img/sand-pour.jpeg": {
+   "w": 420,
+   "h": 236
+  },
+  "01/assets/img/sand-pour.jpg": {
+   "w": 712,
+   "h": 407
+  },
+  "01/assets/img/shape.jpg": {
+   "w": 64,
+   "h": 64
+  },
+  "01/assets/img/stone-pour.jpg": {
+   "w": 251,
+   "h": 251,
+   "factor": 4
+  },
+  "01/assets/img/stone-shape.jpg": {
+   "w": 251,
+   "h": 251,
+   "factor": 4
+  },
+  "01/assets/img/stone-volume.jpg": {
+   "w": 251,
+   "h": 251,
+   "factor": 4
+  },
+  "01/assets/img/tweezers.png": {
+   "w": 126,
+   "h": 84,
+   "factor": 4
+  },
+  "01/assets/img/volume.jpg": {
+   "w": 64,
+   "h": 64
+  },
+  "01/assets/video/blue_headband.mp4": {
+   "w": 592,
+   "h": 333
+  },
+  "01/assets/video/blue_metichot.mp4": {
+   "w": 640,
+   "h": 360
+  },
+  "01/assets/video/blue_solids.mp4": {
+   "w": 447,
+   "h": 252
+  },
+  "01/assets/video/sand-pouring.mp4": {
+   "w": 712,
+   "h": 407,
+   "audio": true
+  },
+  "02/assets/img/question.jpg": {
+   "w": 360,
+   "h": 360
+  },
+  "02/assets/img/question.png": {
+   "w": 320,
+   "h": 320
+  },
+  "02/assets/img/s24/question.jpg": {
+   "w": 400,
+   "h": 267
+  },
+  "02/assets/img/s25/question.png": {
+   "w": 320,
+   "h": 320
+  },
+  "03/assets/img/question.jpg": {
+   "w": 320,
+   "h": 320
+  },
+  "03/assets/img/question.png": {
+   "w": 320,
+   "h": 320
+  },
+  "03/assets/img/s30/question.jpg": {
+   "w": 320,
+   "h": 320
+  },
+  "03/assets/img/s34/question.jpg": {
+   "w": 320,
+   "h": 320
+  },
+  "03/assets/video/character-happy.mp4": {
+   "w": 640,
+   "h": 360
+  },
+  "05/assets/img/question.jpg": {
+   "w": 380,
+   "h": 380
+  },
+  "05/assets/img/question45.jpg": {
+   "w": 360,
+   "h": 241
+  },
+  "05/assets/video/blue_lifting.mp4": {
+   "w": 640,
+   "h": 360
+  },
+  "06/assets/img/question.jpg": {
+   "w": 420,
+   "h": 280
+  },
+  "06/assets/img/s53/question.jpg": {
+   "w": 420,
+   "h": 280
+  },
+  "06/assets/img/s54/scene.jpg": {
+   "w": 1280,
+   "h": 649
+  },
+  "06/assets/img/scene.jpg": {
+   "w": 1280,
+   "h": 649
+  },
+  "07/assets/img/question.jpg": {
+   "w": 420,
+   "h": 280
+  },
+  "07/assets/img/s59/t4.jpg": {
+   "w": 254,
+   "h": 169,
+   "factor": 4
+  },
+  "07/assets/img/s61/question.jpg": {
+   "w": 420,
+   "h": 280
+  },
+  "07/assets/img/s62/scene.jpg": {
+   "w": 1280,
+   "h": 649
+  },
+  "07/assets/img/scene.jpg": {
+   "w": 1280,
+   "h": 649
+  },
+  "07/assets/img/t1.jpg": {
+   "w": 276,
+   "h": 184,
+   "factor": 4
+  },
+  "07/assets/img/t2.jpg": {
+   "w": 276,
+   "h": 184,
+   "factor": 4
+  },
+  "07/assets/img/t3.jpg": {
+   "w": 276,
+   "h": 184,
+   "factor": 4
+  },
+  "07/assets/img/t4.jpg": {
+   "w": 276,
+   "h": 184,
+   "factor": 4
+  },
+  "07/assets/video/t1.mp4": {
+   "w": 276,
+   "h": 184,
+   "factor": 4
+  },
+  "07/assets/video/t2.mp4": {
+   "w": 276,
+   "h": 184,
+   "factor": 4
+  },
+  "07/assets/video/t3.mp4": {
+   "w": 276,
+   "h": 184,
+   "factor": 4
+  },
+  "07/assets/video/t4.mp4": {
+   "w": 276,
+   "h": 184,
+   "factor": 4
+  },
+  "unit-assets/video/Character-2-Challenge.mp4": {
+   "w": 553,
+   "h": 311
+  },
+  "unit-assets/video/blue_bicepCurls.mp4": {
+   "w": 640,
+   "h": 360
+  }
+ }
+}

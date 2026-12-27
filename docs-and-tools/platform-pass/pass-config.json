@@ -1,0 +1,95 @@
+{
+  "_about": "Settings of docs-and-tools/platform-pass/apply.py. Every count here is an expectation about the converter output: if the output changes shape the pass aborts and names the anchor.",
+  "unit": "methodica-ar-science-solids-uses-01",
+  "parts": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07"
+  ],
+  "v": "2026122701",
+  "text_fixes": {
+    "_about": "Text corrections of the producer's source (step t_text_fixes). None is needed in Arabic: the two Hebrew entries (stereoscopic microscope on s14, liquid water on s58/s59) are already right in the Arabic text."
+  },
+  "drop": {
+    "_about": "Asset files no page references (checked by the pass on every run: a referenced file on this list aborts it).",
+    "01": [
+      "img/plasticine-sheet.png"
+    ],
+    "03": [
+      "img/success.png"
+    ],
+    "06": [
+      "img/character.png"
+    ],
+    "07": [
+      "img/character.png"
+    ]
+  },
+  "dead_css_urls": {
+    "_about": "url() values in the generated CSS that point at files the unit never had (converter warnings). Replaced by 'none' so the browser does not request a 404.",
+    "01": [
+      "img/btn-flag-default.png",
+      "img/btn-flag-hover.png"
+    ],
+    "03": [
+      "img/report-problem-icon-default.svg",
+      "img/report-problem-icon-hover.svg"
+    ],
+    "05": [
+      "img/report-problem-icon-default.svg",
+      "img/report-problem-icon-hover.svg"
+    ]
+  },
+  "google_fonts": {
+    "_about": "How many Google Fonts tags each converter page carries; all are removed (Assistant is served from unit-assets/fonts).",
+    "01": {
+      "preconnect": 2,
+      "stylesheet": 3
+    },
+    "02": {
+      "preconnect": 0,
+      "stylesheet": 2
+    },
+    "03": {
+      "preconnect": 0,
+      "stylesheet": 0
+    },
+    "04": {
+      "preconnect": 0,
+      "stylesheet": 1
+    },
+    "05": {
+      "preconnect": 0,
+      "stylesheet": 1
+    },
+    "06": {
+      "preconnect": 0,
+      "stylesheet": 0
+    },
+    "07": {
+      "preconnect": 0,
+      "stylesheet": 0
+    }
+  },
+  "open_sans_dead_selectors": [
+    "s2-slider-value"
+  ],
+  "font_ranges": {
+    "_about": "unicode-range of the two variable Assistant subsets (same split as methodica-science-materials-climate-01/unit-assets/fonts/fonts.css).",
+    "hebrew": "U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F",
+    "latin": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+  },
+  "hand_written": [
+    "methodica-ar-science-solids-uses-01-01/part.js",
+    "methodica-ar-science-solids-uses-01-02/part.js",
+    "methodica-ar-science-solids-uses-01-03/part.js",
+    "methodica-ar-science-solids-uses-01-04/part.js",
+    "methodica-ar-science-solids-uses-01-05/part.js",
+    "methodica-ar-science-solids-uses-01-06/part.js",
+    "methodica-ar-science-solids-uses-01-07/part.js"
+  ]
+}

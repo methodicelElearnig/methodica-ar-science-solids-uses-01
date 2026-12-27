@@ -1,0 +1,174 @@
+{
+ "methodica-ar-science-solids-uses-01-01/assets/img/bowl.png": {
+  "out_sha1": "cf329e6039db4a6fb03965673468cfc70eed85c1",
+  "src_sha1": "a3c488783feb5248f39f38a843f99faad3a3929f"
+ },
+ "methodica-ar-science-solids-uses-01-01/assets/img/cylinder.png": {
+  "out_sha1": "33c250929144a635abf7080dccb4bff905b23a34",
+  "src_sha1": "26e1936db39130713b21a1e4f12696e6319ef8cd"
+ },
+ "methodica-ar-science-solids-uses-01-01/assets/img/marble.png": {
+  "out_sha1": "69f7a8615bb09d51b82edb0aa8314eecc4a0c73c",
+  "src_sha1": "7a6b2c6abdd441acb8394b9f06513db660bcb4ed"
+ },
+ "methodica-ar-science-solids-uses-01-01/assets/img/measuring-vessels.png": {
+  "out_sha1": "38a0b44cdffa0057a6c9654f53102ff831305220",
+  "src_sha1": "698a185a7783c2dc097fd8787626ce9dfdb9178b"
+ },
+ "methodica-ar-science-solids-uses-01-01/assets/img/microscopic-cylinder.png": {
+  "out_sha1": "c1e1636eaa687998f0e83546907b298fa203da4d",
+  "src_sha1": "a20bf3746175ad3ff65b5404be3f31e99d119eef"
+ },
+ "methodica-ar-science-solids-uses-01-01/assets/img/petri-dish.png": {
+  "out_sha1": "413f8273125a3c844376e83cc45eb345b2216353",
+  "src_sha1": "2850103572be9f4dbc29241f3c6aba39380c7526"
+ },
+ "methodica-ar-science-solids-uses-01-01/assets/img/plasticine-transparent.png": {
+  "out_sha1": "45ea72fabba340d5a42356012b538299ebe8a932",
+  "src_sha1": "675f14e0c359421e4a54d1ddd27d1707bdfc119b"
+ },
+ "methodica-ar-science-solids-uses-01-01/assets/img/plate.png": {
+  "out_sha1": "2bbe8de366cd3c9b75f7639b96629022345d1761",
+  "src_sha1": "662e6e7a7b5b58dc93c0b96fe5a59854beb8f60d"
+ },
+ "methodica-ar-science-solids-uses-01-01/assets/img/question.jpg": {
+  "out_sha1": "988b2329b71125d7cf439fb7d4505a675c072166",
+  "src_sha1": "64f21bb07a34001356665af45fef3548cce966cb"
+ },
+ "methodica-ar-science-solids-uses-01-01/assets/img/sand-grain.png": {
+  "out_sha1": "9bc52c0b0a587f255b950758596efa7fc24de8d5",
+  "src_sha1": "093853def27dd0b3757d92d04eb0c9cf7d2b8f15"
+ },
+ "methodica-ar-science-solids-uses-01-01/assets/img/sand-pile.png": {
+  "out_sha1": "438f1ea4e95133f7576174dca55bdedf84a0e1ff",
+  "src_sha1": "351e35436dbd8eb3eec22c42f0e64c85170eb6be"
+ },
+ "methodica-ar-science-solids-uses-01-01/assets/img/stone-pour.jpg": {
+  "out_sha1": "587f1fab7c7b8627b293d772b8f26b05cf37b83f",
+  "src_sha1": "50376311a70242f623918b7677361aa06edce3b7"
+ },
+ "methodica-ar-science-solids-uses-01-01/assets/img/stone-shape.jpg": {
+  "out_sha1": "a722664cdb0bc39d8cec0d0b046992e6d6fdfdef",
+  "src_sha1": "a2107d8a61a52f08af935337e04d0c2a0ca371c2"
+ },
+ "methodica-ar-science-solids-uses-01-01/assets/img/stone-volume.jpg": {
+  "out_sha1": "3c9062917a7cd8f8baab4c278927a6d37eca1680",
+  "src_sha1": "7fdec360035a8f838921bad60d96c9eef2130e47"
+ },
+ "methodica-ar-science-solids-uses-01-01/assets/img/tweezers.png": {
+  "out_sha1": "479cfde21ef5cefe4d47bc703dc9786288764706",
+  "src_sha1": "f7249d58b1b27fa27a05127674801da241fb4dc1"
+ },
+ "methodica-ar-science-solids-uses-01-01/assets/video/blue_headband.mp4": {
+  "out_sha1": "e76ed146764a46aa7c8c75da23063161f8720f21",
+  "src_sha1": "47c864350a61c210e1a63a8fd93c909c5d248865"
+ },
+ "methodica-ar-science-solids-uses-01-01/assets/video/blue_metichot.mp4": {
+  "out_sha1": "903343524d82bae9519f926ded270fc0591d27a8",
+  "src_sha1": "8aefd4c3fa18b2f4e77791f929712df0f56d9532"
+ },
+ "methodica-ar-science-solids-uses-01-01/assets/video/blue_solids.mp4": {
+  "out_sha1": "0eda7df4cbc5d2367ba101b5f3fcbcec1307ae72",
+  "src_sha1": "e2f961c5cdee33b14cc248ada25c3cd9517f2d84"
+ },
+ "methodica-ar-science-solids-uses-01-01/assets/video/sand-pouring.mp4": {
+  "out_sha1": "7bd146d7f6ad0f02ad9ca99e4f3607c0035f52b5",
+  "src_sha1": "a8b603d25959dcc37fff98ae2fe1ea322fc6fa4b"
+ },
+ "methodica-ar-science-solids-uses-01-02/assets/img/question.jpg": {
+  "out_sha1": "25204d69345fbebc651e7c5f0a8fa19bc8345af7",
+  "src_sha1": "ee20d900d828fcaad604de1294f80ea218001b80"
+ },
+ "methodica-ar-science-solids-uses-01-02/assets/img/question.png": {
+  "out_sha1": "e46c229ee662b6ae3a7061df55df54e1222ef029",
+  "src_sha1": "4ec31290d101b26da19c4289accb8459f62862b6"
+ },
+ "methodica-ar-science-solids-uses-01-02/assets/img/s24/question.jpg": {
+  "out_sha1": "b7f051d3685cf10093c3f0bb6451a8c30868a27c",
+  "src_sha1": "5e99e6a95ef9c7352c5fc347ce6cb849a01aeb89"
+ },
+ "methodica-ar-science-solids-uses-01-02/assets/img/s25/question.png": {
+  "out_sha1": "d1d35e61ddf8999f6af512dff5d01f15c5ed026b",
+  "src_sha1": "2d3f6b6c4cccd0ae663f18e04730c29edfd84dd3"
+ },
+ "methodica-ar-science-solids-uses-01-03/assets/img/question.jpg": {
+  "out_sha1": "b87e14389d84045e2a4ac44f9bf23cbe86cac930",
+  "src_sha1": "a0c04cd40f9f844b1e1be93a8e19f75a76e1a549"
+ },
+ "methodica-ar-science-solids-uses-01-03/assets/img/question.png": {
+  "out_sha1": "b0f8ff8bc4e7cecf3dad6d52fc731a50d2bcc022",
+  "src_sha1": "c113be328ce270826c6f5ccdab44c5577c9b867f"
+ },
+ "methodica-ar-science-solids-uses-01-03/assets/img/s30/question.jpg": {
+  "out_sha1": "786674fc6862076f2b73d8b6aa592c51071765e4",
+  "src_sha1": "a325534b7d74dbc5ab5c95a38fbc6d5e8d323f5c"
+ },
+ "methodica-ar-science-solids-uses-01-03/assets/video/character-happy.mp4": {
+  "out_sha1": "78f2b163efb6a138de9620554015aa57c5e71a72",
+  "src_sha1": "3c90edad6be6a382a45b94310f24375861bff065"
+ },
+ "methodica-ar-science-solids-uses-01-05/assets/img/question.jpg": {
+  "out_sha1": "6f4922c96ab0f502ae08426d6d90d421b0ecf1c7",
+  "src_sha1": "2b41173d949568a763d6f0114736d041eeb117d1"
+ },
+ "methodica-ar-science-solids-uses-01-05/assets/video/blue_lifting.mp4": {
+  "out_sha1": "a57ceaa96f77366566d36afddc7361e1ca266bed",
+  "src_sha1": "ca54de2fc73ff885d2fa01ce8dd97502b45a0ee8"
+ },
+ "methodica-ar-science-solids-uses-01-06/assets/img/question.jpg": {
+  "out_sha1": "a53f317314229053eace65700881d263c25f9b5f",
+  "src_sha1": "a2530e6fe31570d93b1a61b9c1159e1748eb7bff"
+ },
+ "methodica-ar-science-solids-uses-01-06/assets/img/s53/question.jpg": {
+  "out_sha1": "cd8f3c0f668fcd83e1f186a150a6e680b7a179dd",
+  "src_sha1": "abb513222c6baac76d653a5469124967ad5829ce"
+ },
+ "methodica-ar-science-solids-uses-01-06/assets/img/s54/scene.jpg": {
+  "out_sha1": "c22fa17c5de0a6129b3af97f7193b471fee48ae7",
+  "src_sha1": "7a15c8641f9bef001e271e53c7880262a5d12ebc"
+ },
+ "methodica-ar-science-solids-uses-01-06/assets/img/scene.jpg": {
+  "out_sha1": "abd6aa30f221943bda4fd5f49079a22650a15a19",
+  "src_sha1": "e9565c6316062393c9d4d1359c1e0951abfa6123"
+ },
+ "methodica-ar-science-solids-uses-01-07/assets/img/question.jpg": {
+  "out_sha1": "966cb6ea3a9e138809f6c07cf9b65f41cc1de2ed",
+  "src_sha1": "e3cd33d8ce28e75a015204c40adc0d2e3161010f"
+ },
+ "methodica-ar-science-solids-uses-01-07/assets/img/s61/question.jpg": {
+  "out_sha1": "9cf57f131eb48c61a7891ce069e9cf0fbab4713e",
+  "src_sha1": "54e22e5ecc06161f13e72dd32b2a3afebd488562"
+ },
+ "methodica-ar-science-solids-uses-01-07/assets/img/s62/scene.jpg": {
+  "out_sha1": "8755e5779b948e0b6f7010790694a1bfac87a60a",
+  "src_sha1": "bbcec1c9a090cb047f4c5cffc7f395fdebb7e2dc"
+ },
+ "methodica-ar-science-solids-uses-01-07/assets/img/scene.jpg": {
+  "out_sha1": "c91de3ff25831a685270e4bed80f6360ec31855d",
+  "src_sha1": "4f5065e6a6b5a5f8ed70f94b4de5d28b289a1bff"
+ },
+ "methodica-ar-science-solids-uses-01-07/assets/video/t1.mp4": {
+  "out_sha1": "76013640378fa9c9e7e0f3c93201da0023cb034f",
+  "src_sha1": "f064284d5562238630958d072f28535a55d30551"
+ },
+ "methodica-ar-science-solids-uses-01-07/assets/video/t2.mp4": {
+  "out_sha1": "147934d560c6d04b759b2a5f82f20a40183ec846",
+  "src_sha1": "0d86803f7fa6f75448d77b95bf598753871a53c1"
+ },
+ "methodica-ar-science-solids-uses-01-07/assets/video/t3.mp4": {
+  "out_sha1": "36ecccec85b825b77d5779cabb71c1b37816ca28",
+  "src_sha1": "a167b33c468df6ea0f90dfcd6a5e703f3ee6eaa3"
+ },
+ "methodica-ar-science-solids-uses-01-07/assets/video/t4.mp4": {
+  "out_sha1": "20678f5a81cae5dc82c0f4de9e63493c1ba8b30b",
+  "src_sha1": "f6ebf392e3d1eb3743ecc950ff34d55cbbe74a2b"
+ },
+ "unit-assets/video/Character-2-Challenge.mp4": {
+  "out_sha1": "3390d254c69458dd5e58bc5f9e855fb47327dad8",
+  "src_sha1": "c064aba4b6caae278e586925ea0b4e563acf4edd"
+ },
+ "unit-assets/video/blue_bicepCurls.mp4": {
+  "out_sha1": "6eb6fb906cb0e16f277eafc7ce13b50fb8978e0f",
+  "src_sha1": "34973ff4877f77383e2be854d49c0faabd7ae590"
+ }
+}

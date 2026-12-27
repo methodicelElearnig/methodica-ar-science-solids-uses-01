@@ -1,5 +1,8 @@
 # Catalogue map — methodica-ar-science-solids-uses-01
 
+> **Arabic twin.** Inherited on 27.12.2026 from the Hebrew unit methodica-science-solids-uses-01 (branch vadimr/feat/reporting-resume, `5bc8a60`).
+> The code facts hold here; dates, Kata, CDN and test counts below describe the **Hebrew** unit. What differs in Arabic: `CLAUDE.md`.
+
 Screen ↔ item ↔ question, built 12.12.2026 from `metadata/` (as supplied) and the seven pages.
 7 components, 52 screens, 26 items, 39 questions (23 choice, 10 true-false, 4 matching, 2 performance).
 

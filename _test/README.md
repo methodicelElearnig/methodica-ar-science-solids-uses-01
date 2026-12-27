@@ -28,13 +28,14 @@ No network is needed: YouTube and Kata are blocked, and the CDN's `xapiwrapper.m
 
 ## Suites
 
-| Command | What it proves | Time | 12.12.2026 |
+| Command | What it proves | Time | Arabic, 27.12.2026 |
 |---|---|---|---|
-| `node _test/verify-assets.js` | every reference resolves with exact case, no orphan asset, one `?v=`, no foreign host, lazy rule | 1 s | 985 passed |
-| `node _test/verify-metadata.js` | `part.js` ↔ `metadata/` ↔ pages ↔ Kata patterns, both ways: ids, items, pages, every Kata question answered by exactly one screen, family ↔ `questionType`, option order = `answers` order, result units, end buttons, page contract | 1 s | 969 passed |
-| `node _test/verify-report.js [part …]` | per component: an all-right walk whose whole log equals the catalogue's (every `answered.last` = Kata's pattern, character for character); an all-wrong walk; one walk just above and one just below each gate; hints once; Back closes nothing; no library → nothing sent and the unit works; the end button stays shut | 6 min | 357 passed |
+| `node _test/verify-assets.js` | every reference resolves with exact case, no orphan asset, one `?v=`, no foreign host, lazy rule | 1 s | 982 passed |
+| `node _test/verify-metadata.js` | `part.js` ↔ `metadata/` ↔ pages ↔ Kata patterns, both ways: ids, items, pages, every Kata question answered by exactly one screen, family ↔ `questionType`, option order = `answers` order, result units, end buttons, page contract | 1 s | 976 passed |
+| `node _test/verify-arabic.js` | no Hebrew outside comments, Arabic identity, the Arabic screen fixes, metadata in Arabic | 1 s | 197 passed |
+| `node _test/verify-report.js [part …]` | per component: an all-right walk whose whole log equals the catalogue's (every `answered.last` = Kata's pattern, character for character); an all-wrong walk; one walk just above and one just below each gate; hints once; Back closes nothing; no library → nothing sent and the unit works; the end button stays shut | 6 min | 376 passed |
 | `node _test/resume-flow.js [part …]` | per component: device A answers by a fixed pattern and leaves; same-tab reload; device B (document only) shows every screen as A left it and re-sends nothing; B finishes and the result counts both devices' answers; device C finds the ended button shut | 2 min | 196 passed |
-| `node _test/mutations.js [n …]` | 28 deliberate breaks, each must turn a suite red | 13 min | 28 of 28 caught (22.12.2026) |
+| `node _test/mutations.js [n …]` | 28 deliberate breaks, each must turn a suite red | 13 min | 28 of 28 caught (Hebrew, 22.12.2026) |
 
 Rules the suites keep:
 - **The promises are written in the suite** (`GATES` in `verify-report.js`, `RULES` in `resume-flow.js`, attempts per

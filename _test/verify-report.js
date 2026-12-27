@@ -280,7 +280,7 @@ function compare(T, tag, got, exp, mode) {
       await page.evaluate(() => window.__T.attempt('sc', 'right', 0)); await sleep(200);
       const n = await page.evaluate(() => (typeof window.__stmts === 'function' ? window.__stmts().length : 0));
       T.ok(n === 0, `no library: ${n} statements were sent`);
-      T.ok((await page.evaluate(() => window.__T.fwdState())).label === 'המשך', "no library: the question did not resolve (reporting must never be in the learner's way)");
+      T.ok((await page.evaluate(() => window.__T.fwdState())).label === 'متابعة', "no library: the question did not resolve (reporting must never be in the learner's way)");
       await sleep(WAIT_GUARD);
       await page.evaluate(() => window.__T.clickFwd()); await sleep(300);
       T.ok(page.__errors.length === 0, `no library: page errors: ${page.__errors.join(' || ')}`);

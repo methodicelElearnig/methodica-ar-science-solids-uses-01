@@ -1,5 +1,8 @@
 # Reporting and resume — methodica-ar-science-solids-uses-01
 
+> **Arabic twin.** Inherited on 27.12.2026 from the Hebrew unit methodica-science-solids-uses-01 (branch vadimr/feat/reporting-resume, `5bc8a60`).
+> The code facts hold here; dates, Kata, CDN and test counts below describe the **Hebrew** unit. What differs in Arabic: `CLAUDE.md`.
+
 State 12.12.2026: **reporting and resume work locally against the stub library; nothing is in Kata or on the CDN.**
 
 ## How the layer is attached

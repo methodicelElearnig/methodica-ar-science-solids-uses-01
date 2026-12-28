@@ -7,9 +7,11 @@ All Arabic answers were found on their screens; option and pair order equals the
 1. Ids and file names: the Arabic identity.
 2. `correctXapiResponsesPattern` and `xapiInteractionComponents`: added by Kata's rule (it rebuilds 39 of 39 Hebrew patterns byte for byte).
 
+3. 28.12.2026: component 07 `order` 6 -> 7 and title "السؤال الأكبر" -> "السؤال الأكبر 2", as in the Hebrew unit.
+
 ## informationToBot against the screens
 Checked on 27.12.2026 in Chrome: attempts, hint timing, pictures and buttons of every question. The same claims stand in the Hebrew unit.
-Corrections, exact texts in `bot-fixes.py`. **State: waiting for the user's approval, not applied.**
+Corrections, exact texts in `bot-fixes.py`. **State: approved and applied (Arabic only), commit `8e19985`.**
 
 | Item | The text says | The screen |
 |---|---|---|

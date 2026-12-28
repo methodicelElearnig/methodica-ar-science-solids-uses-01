@@ -1,4 +1,4 @@
-/* part.js — component 07 "שאלת שיא" of methodica-ar-science-solids-uses-01.
+/* part.js — component 07 "שאלת שיא 2" of methodica-ar-science-solids-uses-01.
  * Hand-written (the platform pass never writes this file; it is listed under hand_written in
  * docs-and-tools/platform-pass/pass-config.json). Loaded after js/main.js, before ../unit-js/70-bridge.js,
  * which turns these tables into the layer's own maps. Source of the map: docs-and-tools/CATALOGUE-MAP.md.
@@ -6,7 +6,7 @@
 
 var XAPI_COMP_SLUG = 'methodica-ar-science-solids-uses-01-07';
 var XAPI_COMP_ID = XAPI_ID_PREFIX + XAPI_COMP_SLUG + '/';
-var XAPI_METADATA_FILE = '../metadata/' + XAPI_COMP_SLUG + '.json?v=2026122701';   // ?v= = the pages' (pass-config.json "v")
+var XAPI_METADATA_FILE = '../metadata/' + XAPI_COMP_SLUG + '.json?v=2026122801';   // ?v= = the pages' (pass-config.json "v")
 
 /* The page's screens, in order. Must equal the generated engine's list (the bridge compares). */
 var PART_SCREENS = ['s56', 's57', 's58', 's59', 's60', 's61', 's62'];

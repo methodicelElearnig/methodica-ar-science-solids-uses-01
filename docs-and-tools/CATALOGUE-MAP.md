@@ -72,7 +72,7 @@ reporting phase re-derives them per screen before any hook is written.
 |---|---|---|---|---|---|
 | 001 | אבקת הקקאו במפעל המזון | s48–s54 | q1 choice → s50; q2 choice → s51; q3 performance → s52; q4 choice → s53 | single choice ×3; 5 dropdowns | 2 each |
 
-### 07 שאלת שיא — practice, assessment, required, order 6 — "3 סעיפים. עליכם להצליח ב-2 לפחות"
+### 07 שאלת שיא 2 — practice, assessment, required, order 7 — "3 סעיפים. עליכם להצליח ב-2 לפחות"
 
 | Item | Title | Screens | Question → screen | Kind | Attempts |
 |---|---|---|---|---|---|
@@ -103,7 +103,7 @@ routes (02 pass → 04, 02 fail → 03, 06 fail → 07, 18 → 20 …) are Kata'
 2. **06 q3, one order only.** The sentence reads "שומר על ___ ועל ___" (menus 2 and 3: נפחו, צורתו). Checked in the
    screen code: s52 compares each menu with its own value, so "צורתו … נפחו" is marked wrong although it is equally
    true. The report follows the screen. For Noa / Vadim: a content decision, not a reporting one.
-3. **06 and 07 both `order: 6`**, both `isRequired: true`, both "שאלת שיא". In the shell 07 was the route after
+3. **Settled 28.12.2026: 07 is now `order: 7`, titled "שאלת שיא 2"** (as "זמן תרגול 2"). Before: 06 and 07 both `order: 6`, both `isRequired: true`, both "שאלת שיא". In the shell 07 was the route after
    failing 06, but 07's `recommendedAfterFail` is empty. Left as supplied (materials-climate-01 kept two `order: 6`).
    For Nimrod.
 4. **03 `recommendedAfterFail` → 02** while 03 is the route *after failing* 02. The field reads "recommended after

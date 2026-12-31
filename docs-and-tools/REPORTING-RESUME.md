@@ -56,7 +56,7 @@ Vadim on 12.12.2026 (including 01, 04 and the stop in 03, where the screen promi
 |---|---|---|
 | 01 | 8 of 12 questions (60 %) | Continue on s18 |
 | 02 | 4 of 5 screens (s21 right only with all 4 rows) | Continue on s26 |
-| 03 | below 3 of the first 4: stop on s32 (`success:false`, score right/4); else all of the last two as well | Continue on s32 (stop) or s36 |
+| 03 | below 3 of the first 4: stop on s32 (`success:false`, score right/4); else passed (`success:true`), whatever the last two units give; they count in the score (MOE, 31.12.2026) | Continue on s32 (stop) or s36 |
 | 04 | the one question | Continue on s40 |
 | 05 | 3 of 4 | Continue on s46 |
 | 06 | 3 of 4; the item's `completed` carries the same result | "סיימתי" on s54 |

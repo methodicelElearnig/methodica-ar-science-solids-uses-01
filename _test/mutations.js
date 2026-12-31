@@ -32,7 +32,7 @@ const M = [
   { name: 'lab rows sent as their opposite', file: B, find: "spec: { value: pre.sel[k] === 'yes' } };", put: "spec: { value: pre.sel[k] !== 'yes' } };", suite: 'verify-report', args: ['01'] },
   { name: '02: gate lowered to 3 of 5', file: `${U}-02/part.js`, find: "['005/q1']], need: 4 }", put: "['005/q1']], need: 3 }", suite: 'verify-report', args: ['02'] },
   { name: '03: stop lowered to 2 of 4', file: `${U}-03/part.js`, find: "units: 4, need: 3, btn: 's32-check'", put: "units: 4, need: 2, btn: 's32-check'", suite: 'verify-report', args: ['03'] },
-  { name: '03: the last two units no longer required', file: `${U}-03/part.js`, find: 'thenAll: true', put: 'thenAll: false', suite: 'verify-report', args: ['03'] },
+  { name: '03: the last two units required again', file: `${U}-03/part.js`, find: 'need: 3,\n', put: 'need: 5,\n', suite: 'verify-report', args: ['03'] },
   { name: '07: gate raised to 3 of 3', file: `${U}-07/part.js`, find: "['001/q3']], need: 2,", put: "['001/q3']], need: 3,", suite: 'verify-report', args: ['07'] },
   { name: '06: two questions swapped in the map', file: `${U}-06/part.js`, find: "s50: { kind: 'sc', item: '001', q: ['q1'] },\n  s51: { kind: 'sc', item: '001', q: ['q2'] },", put: "s50: { kind: 'sc', item: '001', q: ['q2'] },\n  s51: { kind: 'sc', item: '001', q: ['q1'] },", suite: 'verify-metadata', args: [] },
   /* ^ verify-report cannot see this one: both questions have their correct answer at the same option index, so each

@@ -8,7 +8,7 @@
 - **Metadata:** supplied 27.12.2026; every change is in `docs-and-tools/METADATA-REVIEW.md`. Answer patterns: `docs-and-tools/patterns-by-rule.py`.
 - **Kata:** 7 components + 26 items, as DRAFTS inside the Hebrew unit. `-Publish` throws. Never change a status, never add Arab sectors.
   The unit's `ar` title is a separate title-only PATCH with the full `{he, ar}`.
-- **Pass rules (as Hebrew):** 01: 8 of 12; 02: 4 of 5; 03: 3 of the first 4, else it stops at s32, then both last two; 04: the one; 05, 06: 3 of 4; 07: 2 of 3.
+- **Pass rules (as Hebrew):** 01: 8 of 12; 02: 4 of 5; 03: 3 of the first 4, else it stops at s32 (the last two units count in the score only, MOE 31.12.2026); 04: the one; 05, 06: 3 of 4; 07: 2 of 3.
 - **One `?v=`** (digits only) on every code reference and on `XAPI_METADATA_FILE`; bump it with any code or metadata change.
 - **Font:** Calibri stack, as in the converter output.
 - **Tests:** `_test/README.md`. `docs-and-tools/package-allowlist.ps1` decides what ships.

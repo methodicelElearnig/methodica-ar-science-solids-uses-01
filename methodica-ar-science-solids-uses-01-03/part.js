@@ -43,9 +43,10 @@ var PART_GATE = {};
 
 /* Component result (guide 6.4). A unit is right when all its questions are.
    s28: "4 שאלות... ענו נכון על 3 שאלות לפחות כדי להתקדם" -> below 3 of the first 4 the component ends on s32 (success false, score right/4).
-   Past it (s33: "עוד 2 שאלות"): success needs both last units too; s35 + s36 are one unit (source shell g03b). Approved by Vadim, 12.12.2026. */
-var PART_RESULT = { units: [['001/q1'], ['002/q1'], ['003/q1'], ['004/q1'], ['005/q1'], ['006/q1', '006/q2']], need: 5,
-                    stop: { after: 's32', units: 4, need: 3, btn: 's32-check', thenAll: true } };
+   Past it (s33: "עוד 2 שאלות") the component is already passed: the last two units (s35 + s36 are one unit) count in the score only.
+   So need = the stop's need: nobody gets past s32 with fewer. MOE, Monday, 31.12.2026; replaces "both last units too" of 12.12.2026. */
+var PART_RESULT = { units: [['001/q1'], ['002/q1'], ['003/q1'], ['004/q1'], ['005/q1'], ['006/q1', '006/q2']], need: 3,
+                    stop: { after: 's32', units: 4, need: 3, btn: 's32-check' } };
 
 /* The component's last forward button: `completed` goes out on it and it stays disabled (guide 6.5). */
 var PART_END = { btn: 's36-check' };

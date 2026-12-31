@@ -231,9 +231,8 @@ var XAPI_END_BTN = null;
       var first = units.slice(0, PR.stop.units);
       return { success: false, score: { scaled: rightIn(first) / first.length } };
     }
-    var right = rightIn(units), ok = right >= PR.need;
-    if (ok && PR.stop && PR.stop.thenAll) ok = units.slice(PR.stop.units).every(unitRight);
-    return { success: ok, score: { scaled: right / units.length } };
+    var right = rightIn(units);
+    return { success: right >= PR.need, score: { scaled: right / units.length } };
   }
   window.xapiPartResult = partResult;
 

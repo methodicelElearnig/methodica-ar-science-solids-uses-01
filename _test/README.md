@@ -93,3 +93,5 @@ the siblings' probe). The round files are written by `kata-rounds/<date>/make-ro
 is this folder's own driver (`lib.js` DRIVER) plus a walk over `PART_SCREENS`.
 
 Live Kata rounds: `_test/kata-rounds/` (how to run: top of `make-rounds.js`). Last run: `docs-and-tools/LIVE-VERIFICATION-2026-12-27.md`.
+
+`verify-nav.js`: the question bar agrees with the questions on screen after a refresh, a new launch and a resume (02, 03, 05).

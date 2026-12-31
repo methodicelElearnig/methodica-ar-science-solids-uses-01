@@ -37,9 +37,10 @@ async function one(browser, base, part, mode) {
     Object.keys(st).forEach(k => sessionStorage.setItem(k, st[k]));
   }, keep);
   await lib.reload(page);
+  await sleep(900);                                    /* the restored screen records its outcome on the bar's 400 ms tick */
   const at = mode === 'resume' ? S[3] : S[0];
   await page.evaluate(n => window.__T.go(n), screens.indexOf(at));
-  await sleep(600);
+  await sleep(900);
   const bar = await page.evaluate(() => [...document.querySelectorAll('.screen.active .progress-question__item')].map(e =>
     ((e.querySelector('.progress-question__icon').className.match(/icon--([\w-]+)/) || [])[1] || 'empty') + (e.getAttribute('role') === 'button' ? '*' : '')));
   const want = S.map((id, i) => mode === 'resume' ? (i < 3 ? 'correct*' : i === 3 ? 'current' : 'empty') : mode === 'mixed' ? (i ? 'empty' : 'correct') : (i ? 'empty' : 'current'));

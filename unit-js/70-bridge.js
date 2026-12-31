@@ -384,6 +384,11 @@ var XAPI_END_BTN = null;
     return 'methodica-ar-science-solids-uses-01_progress_' + ((m && m.content) || '') + (/[?&]qa=1\b/.test(location.search) ? '_qa' : '');
   })();
 
+  /* The page has just opened and every question is empty, so the outcomes an earlier visit in this tab left for the
+     question-series nav are dropped: they showed answered questions and let the learner jump past empty ones
+     (MOE, Monday, 31.12.2026). A restore writes its own below. */
+  try { window.sessionStorage.removeItem(NAV_KEY); } catch (e) {}
+
   var GATE = {
     flip: {
       read: function (id) { return V(id).frcRevealed.slice(); },
@@ -478,8 +483,13 @@ var XAPI_END_BTN = null;
     gates = st.gates || {};
     stopped = !!st.stopped;
     SCREENS.forEach(function (id) { if ((hist[id] && hist[id].length) || gates[id] !== undefined) todo[id] = true; });
-    /* The question-series nav reads other screens' outcomes from sessionStorage, which a new device does not have. */
-    try { if (st.nav) window.sessionStorage.setItem(NAV_KEY, JSON.stringify(st.nav)); } catch (e) {}
+    /* The question-series nav reads other screens' outcomes from sessionStorage, which a new device does not have.
+       Only questions whose attempts come back: a document saved before 31.12.2026 may hold outcomes of an earlier visit. */
+    try {
+      var nav = {};
+      Object.keys(st.nav || {}).forEach(function (id) { if (hist[id] && hist[id].length) nav[id] = st.nav[id]; });
+      window.sessionStorage.setItem(NAV_KEY, JSON.stringify(nav));
+    } catch (e) {}
   };
   window.applyResumeDom = function () {};
   window.restoreScreenUI = function (n) {

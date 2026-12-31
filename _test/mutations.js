@@ -52,6 +52,7 @@ const M = [
      calls the leaf's functions without an event, and the screen's snapshot is refreshed right after it - so the
      suites rightly stay green. Kept in the code as a second lock. */
   { name: 'resume: the ended button can be opened again', file: B, find: "new MutationObserver(shut).observe(btn, { attributes: true, attributeFilter: ['disabled'] });", put: '', suite: 'resume-flow', args: ['02'] },
+  { name: 'question bar: old outcomes kept over empty questions', file: B, find: 'try { window.sessionStorage.removeItem(NAV_KEY); } catch (e) {}', put: '', suite: 'verify-nav', args: [] },
   { name: 'resume switched off', file: 'unit-js/10-identity.js', find: 'var RESUME_ENABLED = true;', put: 'var RESUME_ENABLED = false;', suite: 'resume-flow', args: ['04'] },
   { name: '01: the two menus of s18 mapped as pairs again', file: `${U}-01/part.js`, find: "s18: { kind: 'dq', item: '008', q: ['q1'], as: 'performance' }", put: "s18: { kind: 'dq', item: '008', q: ['q1'], as: 'matching' }", suite: 'verify-metadata', args: [] },
   { name: '01: the metadata address without ?v=', file: `${U}-01/part.js`, find: /\.json\?v=\d+'/, put: ".json'", suite: 'verify-metadata', args: [] }

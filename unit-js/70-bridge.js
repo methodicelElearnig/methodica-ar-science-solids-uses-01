@@ -21,7 +21,7 @@
  * index), so 40-resume.js / 50-loader.js work unchanged. The page's own ids (s3 ... s62) stay in
  * part.js, where the map is written.
  *
- * Reads from part.js: PART_SCREENS, PART_ITEMS, PART_Q, PART_VIDEO, PART_GATE, PART_RESULT, PART_END.
+ * Reads from part.js: PART_SCREENS, PART_ITEMS, PART_Q, PART_VIDEO, PART_CLIP (optional), PART_GATE, PART_RESULT, PART_END.
  */
 
 /* The layer reads these as bare identifiers (40-resume.js, 50-loader.js, 25-report.js). */
@@ -231,9 +231,8 @@ var XAPI_END_BTN = null;
       var first = units.slice(0, PR.stop.units);
       return { success: false, score: { scaled: rightIn(first) / first.length } };
     }
-    var right = rightIn(units), ok = right >= PR.need;
-    if (ok && PR.stop && PR.stop.thenAll) ok = units.slice(PR.stop.units).every(unitRight);
-    return { success: ok, score: { scaled: right / units.length } };
+    var right = rightIn(units);
+    return { success: right >= PR.need, score: { scaled: right / units.length } };
   }
   window.xapiPartResult = partResult;
 
@@ -271,7 +270,7 @@ var XAPI_END_BTN = null;
   window.PLATFORM = {
     onLeafInit: function (id) { if (!todo[id]) last[id] = snapOf(id); hintWas[id] = false; },
     onShow: function (i, id, was) {
-      if (typeof was === 'number' && was >= 0 && was !== i) ytLeave(SCREENS[was]);
+      if (typeof was === 'number' && was >= 0 && was !== i) { ytLeave(SCREENS[was]); clipLeave(SCREENS[was]); }
       currentScreen = i;
       if (!last[id] && !todo[id]) last[id] = snapOf(id);
       try { if (typeof repaintScreen === 'function') repaintScreen(i); } catch (e) { console.error('[bridge] repaint', e); }
@@ -333,6 +332,18 @@ var XAPI_END_BTN = null;
       try { xapiYouTubeState({ data: YT.PlayerState.PAUSED, target: p }, p.item); } catch (x) { console.error('[bridge] youtube leave', x); }
     });
   }
+  /* Content clips that are a plain <video> (PART_CLIP): the mark xapiWireVideos looks for, set before the
+     loader calls it. The engine pauses a clip when its screen is left, but that `pause` event arrives after
+     the next item has opened, so the leave reports it now, as for YouTube. */
+  var PC = (typeof PART_CLIP !== 'undefined' && PART_CLIP) || {};
+  Object.keys(PC).forEach(function (id) {
+    var v = document.getElementById(PC[id].el);
+    if (v) v.setAttribute('data-xapi-report', PC[id].item); else console.error('[bridge] no clip ' + PC[id].el);
+  });
+  function clipLeave(id) {
+    var v = PC[id] && document.getElementById(PC[id].el);
+    if (v && typeof v.__xapiLeave === 'function') v.__xapiLeave();
+  }
   window.addEventListener('message', function (e) {
     if (!/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(e.origin)) return;
     var d = e.data;
@@ -372,6 +383,11 @@ var XAPI_END_BTN = null;
     var m = document.querySelector('meta[name="unit-build"]');
     return 'methodica-ar-science-solids-uses-01_progress_' + ((m && m.content) || '') + (/[?&]qa=1\b/.test(location.search) ? '_qa' : '');
   })();
+
+  /* The page has just opened and every question is empty, so the outcomes an earlier visit in this tab left for the
+     question-series nav are dropped: they showed answered questions and let the learner jump past empty ones
+     (MOE, Monday, 31.12.2026). A restore writes its own below. */
+  try { window.sessionStorage.removeItem(NAV_KEY); } catch (e) {}
 
   var GATE = {
     flip: {
@@ -467,8 +483,13 @@ var XAPI_END_BTN = null;
     gates = st.gates || {};
     stopped = !!st.stopped;
     SCREENS.forEach(function (id) { if ((hist[id] && hist[id].length) || gates[id] !== undefined) todo[id] = true; });
-    /* The question-series nav reads other screens' outcomes from sessionStorage, which a new device does not have. */
-    try { if (st.nav) window.sessionStorage.setItem(NAV_KEY, JSON.stringify(st.nav)); } catch (e) {}
+    /* The question-series nav reads other screens' outcomes from sessionStorage, which a new device does not have.
+       Only questions whose attempts come back: a document saved before 31.12.2026 may hold outcomes of an earlier visit. */
+    try {
+      var nav = {};
+      Object.keys(st.nav || {}).forEach(function (id) { if (hist[id] && hist[id].length) nav[id] = st.nav[id]; });
+      window.sessionStorage.setItem(NAV_KEY, JSON.stringify(nav));
+    } catch (e) {}
   };
   window.applyResumeDom = function () {};
   window.restoreScreenUI = function (n) {

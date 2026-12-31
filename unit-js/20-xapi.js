@@ -612,8 +612,8 @@ function restoreEndedButton() {
    (למשל -01/script.js:940), וה-load() על אלמנט מתנגן מפיק אירוע pause ואחריו
    play — כלומר זוג paused/played מזויף בכל כניסה למסך, כולל חזרה ושחזור.
    מעכשיו מחוברים רק אלמנטים שנושאים data-xapi-report, וערכו הוא סיומת הפריט
-   (למשל data-xapi-report="003"). כרגע אין ביחידה אף אלמנט
-   כזה, ולכן הדיווח כבוי בפועל — המנגנון נשאר מוכן לווידאו תוכן אמיתי.
+   (למשל data-xapi-report="003"). הסימון נכתב ע"י 70-bridge.js
+   לפי PART_CLIP שב-part.js.
    ── objectId: הפריט, לא השאלה (15.09.26) ──
    דווח על ידי צוות הבדיקות: האמירות האלה נשלחו מול הסין. נשיאת xapiQ() מעולם
    לא הספיקה. הספרייה בונה את object.id מ-sttmContext.objectId, אחרת מ-questionId
@@ -631,7 +631,7 @@ function restoreEndedButton() {
      - do NOT load() or swap src on a reported video while it plays — the pause that fires is not
        the learner's ('emptied' guards the common ordering, not every engine);
      - NEVER opt in a `loop` video: every iteration would report a 'played'.
-   In this unit only #s21 galileo.mp4 (part 02) is content video; the character loops are décor. */
+   In this unit only #s10-video, sand pouring (part 01), is content video; the character clips are décor. */
 function xapiWireVideos() {
   if (!window.XAPI_USING_G || typeof sendStatement720 !== 'function') return;
   document.querySelectorAll('video[data-xapi-report]').forEach(function (v) {
@@ -653,12 +653,14 @@ function xapiWireVideos() {
     v.addEventListener('pause', function () {
       if (!playing) return;                          // nothing open -> an orphan is impossible
       playing = false;
-      if (v.ended) return;                           // end of clip, not a learner pause
       if (reloading || v.readyState === 0) return;   // load()/src swap, not a learner pause
       send('paused');
     });
-    /* Some engines fire 'ended' without a preceding 'pause'. Close the state either way. */
-    v.addEventListener('ended', function () { playing = false; });
+    /* The end of the clip is a `paused` too (MOE, Monday, 31.12.2026). Usually the 'pause' that precedes
+       'ended' has sent it; some engines fire 'ended' alone. */
+    v.addEventListener('ended', function () { if (playing) { playing = false; send('paused'); } });
+    /* The screen is left with the clip playing (70-bridge.js clipLeave). */
+    v.__xapiLeave = function () { if (playing) { playing = false; send('paused'); } };
   });
 }
 

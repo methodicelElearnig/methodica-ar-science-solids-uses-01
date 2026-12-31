@@ -25,7 +25,7 @@ const lib = require('./lib');
 const RULES = {   /* units are screens; a unit is right when the screen (all its rows) is */
   '01': { questions: { s6: 1, s8: 3, s9: 3, s10: 1, s11: 1, s12: 1, s17: 1, s18: 1 }, needQuestions: 8 },
   '02': { units: [['s21'], ['s22'], ['s23'], ['s24'], ['s25']], need: 4 },
-  '03': { units: [['s29'], ['s30'], ['s31'], ['s32'], ['s34'], ['s35', 's36']], first: 4, firstNeed: 3, restAll: true },
+  '03': { units: [['s29'], ['s30'], ['s31'], ['s32'], ['s34'], ['s35', 's36']], need: 3 },
   '04': { units: [['s40']], need: 1 },
   '05': { units: [['s43'], ['s44'], ['s45'], ['s46']], need: 3 },
   '06': { units: [['s50'], ['s51'], ['s52'], ['s53']], need: 3 },
@@ -49,7 +49,6 @@ function expectResult(part, right) {            /* right: { screen: bool } final
   }
   const unitRight = u => u.every(s => right[s]);
   const n = R.units.filter(unitRight).length;
-  if (R.first) return { success: R.units.slice(0, R.first).filter(unitRight).length >= R.firstNeed && R.units.slice(R.first).every(unitRight), scaled: n / R.units.length };
   return { success: n >= R.need, scaled: n / R.units.length };
 }
 

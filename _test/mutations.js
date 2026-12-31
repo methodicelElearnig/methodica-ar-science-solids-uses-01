@@ -24,15 +24,17 @@ const M = [
   { name: 'every attempt reported as the last', file: B, find: 'xapiAnswered(cfg.item, r.q, r.correct, post.done, r.spec)', put: 'xapiAnswered(cfg.item, r.q, r.correct, true, r.spec)', suite: 'verify-report', args: ['04', '03'] , expectIn: '03' },
   { name: 'the selection is read after the check, not before', file: B, find: 'rows = FAMILY[cfg.kind].report(id, cfg, pre, post)', put: 'rows = FAMILY[cfg.kind].report(id, cfg, post, post)', suite: 'verify-report', args: ['05'] },
   { name: 'youtube: a fresh player object per message (paused never sent)', file: B, find: 'var p = ytPlayer.get(src);', put: 'var p = null;', suite: 'verify-report', args: ['04'] },
-  { name: 'youtube: no paused when the screen is left', file: B, find: "if (typeof was === 'number' && was >= 0 && was !== i) ytLeave(SCREENS[was]);", put: '', suite: 'verify-report', args: ['04'] },
+  { name: 'youtube: no paused when the screen is left', file: B, find: 'ytLeave(SCREENS[was]); ', put: '', suite: 'verify-report', args: ['04'] },
+  { name: 'the sand clip: no paused when the screen is left', file: B, find: 'clipLeave(SCREENS[was]); ', put: '', suite: 'verify-report', args: ['01'] },
   { name: 'youtube: the page address handed to the frame', file: 'unit-js/30-media.js', find: "q.push('origin=' + encodeURIComponent(window.location.origin));", put: "q.push('origin=' + encodeURIComponent(window.location.href));", suite: 'verify-report', args: ['04'] },
+  { name: '01: the sand clip not wired', file: `${U}-01/part.js`, find: "var PART_CLIP = { s10: { item: '004', el: 's10-video' } };", put: 'var PART_CLIP = {};', suite: 'verify-report', args: ['01'] },
   { name: 'nothing sent on the last click', file: B, find: 'try { xapiEndComponent(partResult(stopped), btn); }', put: 'try { }', suite: 'verify-report', args: ['04'] },
   { name: 'a dropdown paragraph reported as pairs, not steps', file: B, find: "cfg.as === 'performance'", put: "cfg.as === 'nothing'", suite: 'verify-report', args: ['06'] },
   { name: 'true/false sent as its opposite', file: B, find: "spec: { value: pre.sel[r] === 'true' } };", put: "spec: { value: pre.sel[r] !== 'true' } };", suite: 'verify-report', args: ['02'] },
   { name: 'lab rows sent as their opposite', file: B, find: "spec: { value: pre.sel[k] === 'yes' } };", put: "spec: { value: pre.sel[k] !== 'yes' } };", suite: 'verify-report', args: ['01'] },
   { name: '02: gate lowered to 3 of 5', file: `${U}-02/part.js`, find: "['005/q1']], need: 4 }", put: "['005/q1']], need: 3 }", suite: 'verify-report', args: ['02'] },
   { name: '03: stop lowered to 2 of 4', file: `${U}-03/part.js`, find: "units: 4, need: 3, btn: 's32-check'", put: "units: 4, need: 2, btn: 's32-check'", suite: 'verify-report', args: ['03'] },
-  { name: '03: the last two units no longer required', file: `${U}-03/part.js`, find: 'thenAll: true', put: 'thenAll: false', suite: 'verify-report', args: ['03'] },
+  { name: '03: the last two units required again', file: `${U}-03/part.js`, find: 'need: 3,\n', put: 'need: 5,\n', suite: 'verify-report', args: ['03'] },
   { name: '07: gate raised to 3 of 3', file: `${U}-07/part.js`, find: "['001/q3']], need: 2,", put: "['001/q3']], need: 3,", suite: 'verify-report', args: ['07'] },
   { name: '06: two questions swapped in the map', file: `${U}-06/part.js`, find: "s50: { kind: 'sc', item: '001', q: ['q1'] },\n  s51: { kind: 'sc', item: '001', q: ['q2'] },", put: "s50: { kind: 'sc', item: '001', q: ['q2'] },\n  s51: { kind: 'sc', item: '001', q: ['q1'] },", suite: 'verify-metadata', args: [] },
   /* ^ verify-report cannot see this one: both questions have their correct answer at the same option index, so each
@@ -51,6 +53,7 @@ const M = [
      calls the leaf's functions without an event, and the screen's snapshot is refreshed right after it - so the
      suites rightly stay green. Kept in the code as a second lock. */
   { name: 'resume: the ended button can be opened again', file: B, find: "new MutationObserver(shut).observe(btn, { attributes: true, attributeFilter: ['disabled'] });", put: '', suite: 'resume-flow', args: ['02'] },
+  { name: 'question bar: old outcomes kept over empty questions', file: B, find: 'try { window.sessionStorage.removeItem(NAV_KEY); } catch (e) {}', put: '', suite: 'verify-nav', args: [] },
   { name: 'resume switched off', file: 'unit-js/10-identity.js', find: 'var RESUME_ENABLED = true;', put: 'var RESUME_ENABLED = false;', suite: 'resume-flow', args: ['04'] },
   { name: '01: the two menus of s18 mapped as pairs again', file: `${U}-01/part.js`, find: "s18: { kind: 'dq', item: '008', q: ['q1'], as: 'performance' }", put: "s18: { kind: 'dq', item: '008', q: ['q1'], as: 'matching' }", suite: 'verify-metadata', args: [] },
   { name: '01: the metadata address without ?v=', file: `${U}-01/part.js`, find: /\.json\?v=\d+'/, put: ".json'", suite: 'verify-metadata', args: [] }

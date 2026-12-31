@@ -8,7 +8,7 @@
   "isRequired": true,
   "relativeDifficulty": 5,
   "masteryLevel": null,
-  "order": 7,
+  "order": 6,
   "depthLevel": "core-curriculum-basic",
   "cognitiveLevels": [
     "analyzing"

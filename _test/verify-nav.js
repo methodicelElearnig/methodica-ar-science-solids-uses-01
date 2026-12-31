@@ -21,6 +21,7 @@ async function one(browser, base, part, mode) {
     T.ok(r === 'ok', `${tag}: ${id} was not answered (${r})`);
     await sleep(1200);
   }
+  await sleep(1500);                                   /* the bar's own tick, then the debounced save */
   if (mode !== 'refresh') await page.evaluate((m, ids) => {
     Object.keys(sessionStorage).filter(k => /^__test_state/.test(k)).forEach(k => {
       if (m === 'fresh') return sessionStorage.removeItem(k);

@@ -250,10 +250,11 @@ function compare(T, tag, got, exp, mode) {
       await V('return v.play();'); await until(1); await sleep(300);
       await V('v.pause();'); await until(2);
       T.eq(await vids(), ['played 004', 'paused 004'], 'clip: start and stop');
-      await V('v.currentTime = Math.max(0, v.duration - 0.4); return v.play();'); await until(4); await sleep(400);
+      await V('v.playbackRate = 8; return v.play();');   /* the test server has no byte ranges, so no seeking */
+      await until(4); await sleep(400);
       T.ok(await V('return v.ended;'), 'clip: it did not reach its end');
       T.eq(await vids(), ['played 004', 'paused 004', 'played 004', 'paused 004'], 'clip: watched to the end');
-      await V('v.currentTime = 0; return v.play();'); await until(5);
+      await V('v.playbackRate = 1; return v.play();'); await until(5);
       await page.evaluate(n => window.__T.go(n), idx + 1); await sleep(500);
       const tail = (await page.evaluate(() => window.__T.stmts())).map(s => s.verb), at = tail.lastIndexOf('played');
       T.ok(tail[at + 1] === 'paused' && tail.slice(at + 2).indexOf('paused') < 0, `clip: after leaving the screen the log goes ${tail.slice(at).join(', ')}`);

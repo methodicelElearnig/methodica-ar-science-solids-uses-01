@@ -6,7 +6,7 @@
 
 var XAPI_COMP_SLUG = 'methodica-ar-science-solids-uses-01-02';
 var XAPI_COMP_ID = XAPI_ID_PREFIX + XAPI_COMP_SLUG + '/';
-var XAPI_METADATA_FILE = '../metadata/' + XAPI_COMP_SLUG + '.json?v=2026122801';   // ?v= = the pages' (pass-config.json "v")
+var XAPI_METADATA_FILE = '../metadata/' + XAPI_COMP_SLUG + '.json?v=2026123101';   // ?v= = the pages' (pass-config.json "v")
 
 /* The page's screens, in order. Must equal the generated engine's list (the bridge compares). */
 var PART_SCREENS = ['s20', 's21', 's22', 's23', 's24', 's25', 's26'];

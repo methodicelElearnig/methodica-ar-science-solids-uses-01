@@ -26,6 +26,7 @@ const M = [
   { name: 'youtube: a fresh player object per message (paused never sent)', file: B, find: 'var p = ytPlayer.get(src);', put: 'var p = null;', suite: 'verify-report', args: ['04'] },
   { name: 'youtube: no paused when the screen is left', file: B, find: "if (typeof was === 'number' && was >= 0 && was !== i) ytLeave(SCREENS[was]);", put: '', suite: 'verify-report', args: ['04'] },
   { name: 'youtube: the page address handed to the frame', file: 'unit-js/30-media.js', find: "q.push('origin=' + encodeURIComponent(window.location.origin));", put: "q.push('origin=' + encodeURIComponent(window.location.href));", suite: 'verify-report', args: ['04'] },
+  { name: '01: the sand clip not wired', file: `${U}-01/part.js`, find: "var PART_CLIP = { s10: { item: '004', el: 's10-video' } };", put: 'var PART_CLIP = {};', suite: 'verify-report', args: ['01'] },
   { name: 'nothing sent on the last click', file: B, find: 'try { xapiEndComponent(partResult(stopped), btn); }', put: 'try { }', suite: 'verify-report', args: ['04'] },
   { name: 'a dropdown paragraph reported as pairs, not steps', file: B, find: "cfg.as === 'performance'", put: "cfg.as === 'nothing'", suite: 'verify-report', args: ['06'] },
   { name: 'true/false sent as its opposite', file: B, find: "spec: { value: pre.sel[r] === 'true' } };", put: "spec: { value: pre.sel[r] !== 'true' } };", suite: 'verify-report', args: ['02'] },

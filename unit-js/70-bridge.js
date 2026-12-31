@@ -21,7 +21,7 @@
  * index), so 40-resume.js / 50-loader.js work unchanged. The page's own ids (s3 ... s62) stay in
  * part.js, where the map is written.
  *
- * Reads from part.js: PART_SCREENS, PART_ITEMS, PART_Q, PART_VIDEO, PART_GATE, PART_RESULT, PART_END.
+ * Reads from part.js: PART_SCREENS, PART_ITEMS, PART_Q, PART_VIDEO, PART_CLIP (optional), PART_GATE, PART_RESULT, PART_END.
  */
 
 /* The layer reads these as bare identifiers (40-resume.js, 50-loader.js, 25-report.js). */
@@ -270,7 +270,7 @@ var XAPI_END_BTN = null;
   window.PLATFORM = {
     onLeafInit: function (id) { if (!todo[id]) last[id] = snapOf(id); hintWas[id] = false; },
     onShow: function (i, id, was) {
-      if (typeof was === 'number' && was >= 0 && was !== i) ytLeave(SCREENS[was]);
+      if (typeof was === 'number' && was >= 0 && was !== i) { ytLeave(SCREENS[was]); clipLeave(SCREENS[was]); }
       currentScreen = i;
       if (!last[id] && !todo[id]) last[id] = snapOf(id);
       try { if (typeof repaintScreen === 'function') repaintScreen(i); } catch (e) { console.error('[bridge] repaint', e); }
@@ -331,6 +331,18 @@ var XAPI_END_BTN = null;
       if (!p.__xapiPlaying) return;
       try { xapiYouTubeState({ data: YT.PlayerState.PAUSED, target: p }, p.item); } catch (x) { console.error('[bridge] youtube leave', x); }
     });
+  }
+  /* Content clips that are a plain <video> (PART_CLIP): the mark xapiWireVideos looks for, set before the
+     loader calls it. The engine pauses a clip when its screen is left, but that `pause` event arrives after
+     the next item has opened, so the leave reports it now, as for YouTube. */
+  var PC = (typeof PART_CLIP !== 'undefined' && PART_CLIP) || {};
+  Object.keys(PC).forEach(function (id) {
+    var v = document.getElementById(PC[id].el);
+    if (v) v.setAttribute('data-xapi-report', PC[id].item); else console.error('[bridge] no clip ' + PC[id].el);
+  });
+  function clipLeave(id) {
+    var v = PC[id] && document.getElementById(PC[id].el);
+    if (v && typeof v.__xapiLeave === 'function') v.__xapiLeave();
   }
   window.addEventListener('message', function (e) {
     if (!/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(e.origin)) return;

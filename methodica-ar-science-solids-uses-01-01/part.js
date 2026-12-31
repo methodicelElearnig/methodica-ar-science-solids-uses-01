@@ -45,6 +45,10 @@ var PART_Q = {
 /* YouTube screens -> the item played / paused are reported on */
 var PART_VIDEO = { s15: { item: '006' } };
 
+/* Content clips that are a plain <video> of the page (not YouTube) -> the item and the element's id.
+   Only content: the character clips are decoration and never report. */
+var PART_CLIP = { s10: { item: '004', el: 's10-video' } };
+
 /* Screens whose Continue opens without a check; the open gate is saved and restored (70-bridge.js GATE). */
 var PART_GATE = { s4: 'flip', s13: 'lab', s14: 'lab', s15: 'yt' };
 

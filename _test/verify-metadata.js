@@ -127,6 +127,7 @@ for (const part of lib.PARTS) {
   const lastBody = html.slice(html.lastIndexOf('<!-- ===== s'));
   T.ok(lastBody.indexOf(`id="${cfg.PART_END.btn}"`) >= 0, `${tag}: PART_END.btn #${cfg.PART_END.btn} is not on the last screen`);
   Object.keys(cfg.PART_GATE).forEach(s => T.ok(sections.indexOf(s) >= 0 && !cfg.PART_Q[s], `${tag}: gate screen ${s} does not exist or is a question screen`));
+  Object.keys(cfg.PART_CLIP || {}).forEach(s => T.ok(cfg.PART_ITEMS[s] && cfg.PART_ITEMS[s][0] === cfg.PART_CLIP[s].item && html.indexOf(`<video id="${cfg.PART_CLIP[s].el}"`) >= 0, `${tag}: clip of ${s} is not on item ${cfg.PART_CLIP[s].item}, or its <video> is missing`));
   Object.keys(cfg.PART_VIDEO).forEach(s => T.ok(sections.indexOf(s) >= 0 && cfg.PART_ITEMS[s][0] === cfg.PART_VIDEO[s].item, `${tag}: video screen ${s} is not on item ${cfg.PART_VIDEO[s].item}`));
 
   /* page contract */

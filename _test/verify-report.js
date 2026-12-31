@@ -238,6 +238,29 @@ function compare(T, tag, got, exp, mode) {
       await page.__ctx.close();
     }
 
+    /* ---- the sand clip, a plain <video> (01 s10): played on start, paused on stop, at the end and when the screen is left ---- */
+    if (!only.length || only.indexOf('01') >= 0) {
+      const page = await lib.openPart(browser, base, '01');
+      const vids = () => page.evaluate(() => window.__T.stmts().filter(s => /^(played|paused)/.test(s.verb)).map(s => s.verb + ' ' + s.id.split('/').filter(Boolean).pop().slice(-3)));
+      const idx = lib.loadPart('01').cfg.PART_SCREENS.indexOf('s10');
+      await page.evaluate(n => window.__T.go(n), idx);
+      const V = f => page.evaluate(new Function('const v = document.getElementById("s10-video"); ' + f));
+      const until = (n) => page.waitForFunction(k => window.__T.stmts().filter(s => /^(played|paused)/.test(s.verb)).length >= k, { timeout: 8000 }, n).catch(() => {});
+      T.eq(await vids(), [], 'clip: something was sent before the clip was started');
+      await V('return v.play();'); await until(1); await sleep(300);
+      await V('v.pause();'); await until(2);
+      T.eq(await vids(), ['played 004', 'paused 004'], 'clip: start and stop');
+      await V('v.currentTime = Math.max(0, v.duration - 0.4); return v.play();'); await until(4); await sleep(400);
+      T.ok(await V('return v.ended;'), 'clip: it did not reach its end');
+      T.eq(await vids(), ['played 004', 'paused 004', 'played 004', 'paused 004'], 'clip: watched to the end');
+      await V('v.currentTime = 0; return v.play();'); await until(5);
+      await page.evaluate(n => window.__T.go(n), idx + 1); await sleep(500);
+      const tail = (await page.evaluate(() => window.__T.stmts())).map(s => s.verb), at = tail.lastIndexOf('played');
+      T.ok(tail[at + 1] === 'paused' && tail.slice(at + 2).indexOf('paused') < 0, `clip: after leaving the screen the log goes ${tail.slice(at).join(', ')}`);
+      T.ok(page.__errors.length === 0, `clip: page errors: ${page.__errors.join(' || ')}`);
+      await page.__ctx.close();
+    }
+
     /* ---- YouTube (04 s38): played once per viewing, paused on the learner's pause, and paused when the screen is left
             with the clip playing - before anything else is sent. The players are blocked here, so their messages are
             made by hand: the same postMessage events, from a frame of the screen, with YouTube's origin. ---- */
